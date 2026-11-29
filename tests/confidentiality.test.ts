@@ -36,6 +36,13 @@ describe("NDA and confidentiality guard", () => {
     assertNoBlockedTokenHashes(allText);
   });
 
+  it("never discloses security flaws of client systems in case studies", () => {
+    const casesText = collectStrings(caseStudies).join("\n");
+    expect(casesText).not.toMatch(
+      /\bbrecha\b|vulnerabilidade|falha de segurança/i,
+    );
+  });
+
   it("avoids Portuguese false positives on OS guard while catching real references and generic REST paths", () => {
     expect("os 4 estudos").not.toMatch(OS_REFERENCE_REGEX);
     expect("os 12 meses").not.toMatch(OS_REFERENCE_REGEX);

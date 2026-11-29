@@ -19,11 +19,11 @@ describe("stack matching helpers", () => {
     ]);
   });
 
-  it("matches all 6 cases when filter is Todos", () => {
+  it("matches all 7 cases when filter is Todos", () => {
     const matched = caseStudies.filter((study) =>
       caseMatchesStackFilter(study, "Todos"),
     );
-    expect(matched).toHaveLength(6);
+    expect(matched).toHaveLength(7);
   });
 
   it("matches PostgreSQL filter including PostgreSQL/SQL entries", () => {
@@ -33,7 +33,7 @@ describe("stack matching helpers", () => {
     expect(matched.map((study) => study.slug)).toContain(
       "sustentacao-multi-institucional-regras-criticas",
     );
-    expect(matched).toHaveLength(6);
+    expect(matched).toHaveLength(7);
   });
 
   it("matches APIs REST/JSON filter exclusively to apis-rest-sistema-academico", () => {
@@ -45,13 +45,13 @@ describe("stack matching helpers", () => {
     ]);
   });
 
-  it("finds all 6 cases and both Java projects for Java (Java EE, Spring Boot)", () => {
+  it("finds all 7 cases and both Java projects for Java (Java EE, Spring Boot)", () => {
     const result = findPortfolioMatchesForSkill(
       "Java (Java EE, Spring Boot)",
       caseStudies,
       publicProjects,
     );
-    expect(result.cases).toHaveLength(6);
+    expect(result.cases).toHaveLength(7);
     expect(result.projects.map((project) => project.name)).toEqual([
       "ProjetoEsigGroup",
       "BotRegistroImoveisBrasil",
@@ -68,6 +68,7 @@ describe("stack matching helpers", () => {
       "ProjetoEsigGroup",
     ]);
     expect(result.cases.map((study) => study.slug)).toEqual([
+      "regras-negocio-testaveis-sistema-legado",
       "apis-rest-sistema-academico",
       "acervo-marc21-biblioteca-catalogacao",
       "fluxos-pesquisa-extensao-bolsas",
@@ -82,11 +83,24 @@ describe("stack matching helpers", () => {
       publicProjects,
     );
     expect(result.cases.map((study) => study.slug)).toEqual([
+      "regras-negocio-testaveis-sistema-legado",
       "motor-socioeconomico-auxilios",
       "verificacao-digital-diplomas-documentos",
       "acervo-marc21-biblioteca-catalogacao",
       "fluxos-pesquisa-extensao-bolsas",
       "sustentacao-multi-institucional-regras-criticas",
+    ]);
+    expect(result.projects).toHaveLength(0);
+  });
+
+  it("finds the business rules case for JUnit", () => {
+    const result = findPortfolioMatchesForSkill(
+      "JUnit",
+      caseStudies,
+      publicProjects,
+    );
+    expect(result.cases.map((study) => study.slug)).toEqual([
+      "regras-negocio-testaveis-sistema-legado",
     ]);
     expect(result.projects).toHaveLength(0);
   });

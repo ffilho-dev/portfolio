@@ -128,7 +128,7 @@ describe("HomePage", () => {
     ).toHaveLength(2);
   });
 
-  it("renders all 6 direct case links and inspect buttons, and filters cases by stack via ToggleGroup", async () => {
+  it("renders all 7 direct case links and inspect buttons, and filters cases by stack via ToggleGroup", async () => {
     const user = userEvent.setup();
     const { container } = renderHome();
 
@@ -138,7 +138,7 @@ describe("HomePage", () => {
     const caseLinks = within(casesSection).getAllByRole("link", {
       name: /ler estudo completo/i,
     });
-    expect(caseLinks).toHaveLength(6);
+    expect(caseLinks).toHaveLength(7);
     expect(caseLinks.map((link) => link.getAttribute("href"))).toEqual(
       caseStudies.map((item) => `/cases/${item.slug}`),
     );
@@ -147,8 +147,8 @@ describe("HomePage", () => {
     const inspectButtons = within(casesSection).getAllByRole("button", {
       name: /ver resumo/i,
     });
-    expect(inspectButtons).toHaveLength(6);
-    expect(within(casesSection).getAllByRole("img")).toHaveLength(6);
+    expect(inspectButtons).toHaveLength(7);
+    expect(within(casesSection).getAllByRole("img")).toHaveLength(7);
 
     await user.click(
       within(casesSection).getByRole("radio", { name: "PostgreSQL" }),
@@ -159,7 +159,7 @@ describe("HomePage", () => {
     expect(postgresLinks.map((link) => link.getAttribute("href"))).toContain(
       "/cases/sustentacao-multi-institucional-regras-criticas",
     );
-    expect(postgresLinks).toHaveLength(6);
+    expect(postgresLinks).toHaveLength(7);
 
     await user.click(
       within(casesSection).getByRole("radio", { name: "APIs REST/JSON" }),
@@ -183,7 +183,7 @@ describe("HomePage", () => {
       within(casesSection).getAllByRole("link", {
         name: /ler estudo completo/i,
       }),
-    ).toHaveLength(6);
+    ).toHaveLength(7);
   });
 
   it("opens CaseSheet on inspect click, supports interactive diagram steps, and advances to the next case", async () => {

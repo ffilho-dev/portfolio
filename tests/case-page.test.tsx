@@ -22,17 +22,19 @@ describe("CaseStudyPage", () => {
     notFoundMock.mockClear();
   });
 
-  it("generates static params for all 6 anonymized cases", () => {
+  it("generates static params for all 7 anonymized cases", () => {
     const params = generateStaticParams();
-    expect(params).toHaveLength(6);
+    expect(params).toHaveLength(7);
     const slugs = params.map((p) => p.slug);
+    expect(slugs).toContain("regras-negocio-testaveis-sistema-legado");
     expect(slugs).toContain("motor-socioeconomico-auxilios");
     expect(slugs).toContain("acervo-marc21-biblioteca-catalogacao");
     expect(slugs).toContain("fluxos-pesquisa-extensao-bolsas");
   });
 
-  it("renders both new MARC21 and research/extension case study pages with expanded SVG diagrams", async () => {
+  it("renders the business rules, MARC21 and research/extension case study pages with expanded SVG diagrams", async () => {
     for (const slug of [
+      "regras-negocio-testaveis-sistema-legado",
       "acervo-marc21-biblioteca-catalogacao",
       "fluxos-pesquisa-extensao-bolsas",
     ]) {
@@ -99,7 +101,10 @@ describe("CaseStudyPage", () => {
     expect(screen.getByText("Papel")).toBeInTheDocument();
     expect(screen.getByText("Stack")).toBeInTheDocument();
 
-    const nextCase = caseStudies[1];
+    const currentIndex = caseStudies.findIndex(
+      (item) => item.slug === "motor-socioeconomico-auxilios",
+    );
+    const nextCase = caseStudies[currentIndex + 1];
     expect(
       screen.getByRole("link", { name: new RegExp(nextCase.title, "i") }),
     ).toHaveAttribute("href", `/cases/${nextCase.slug}`);

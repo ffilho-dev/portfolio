@@ -46,9 +46,10 @@ describe("portfolio data integrity", () => {
     }
   });
 
-  it("contains 6 unique anonymized case studies with valid diagram flows and updated 2023–2026 metrics", () => {
-    expect(caseStudies).toHaveLength(6);
+  it("contains 7 unique anonymized case studies with valid diagram flows and updated 2023–2026 metrics", () => {
+    expect(caseStudies).toHaveLength(7);
     expect(caseStudies.map((c) => c.slug)).toEqual([
+      "regras-negocio-testaveis-sistema-legado",
       "motor-socioeconomico-auxilios",
       "apis-rest-sistema-academico",
       "verificacao-digital-diplomas-documentos",
@@ -61,6 +62,14 @@ describe("portfolio data integrity", () => {
       expect(item.domain.trim().length).toBeGreaterThan(0);
       expect(item.shortTitle.trim().length).toBeGreaterThan(0);
       expect(item.shortTitle.length).toBeLessThanOrEqual(48);
+      expect(
+        item.summary.length,
+        `resumo longo em ${item.slug}`,
+      ).toBeLessThanOrEqual(160);
+      expect(
+        item.solution.length,
+        `solução longa em ${item.slug}`,
+      ).toBeLessThanOrEqual(900);
       expect(item.problem.length).toBeGreaterThan(40);
       expect(item.constraints.length).toBeGreaterThan(30);
       expect(item.solution.length).toBeGreaterThan(40);
@@ -84,6 +93,20 @@ describe("portfolio data integrity", () => {
     expect(sustentacaoBlob).toContain("4 sistemas corporativos");
     expect(sustentacaoBlob).not.toContain("120");
     expect(sustentacaoBlob).not.toContain("3 sistemas");
+    const regras = getCaseStudyBySlug(
+      "regras-negocio-testaveis-sistema-legado",
+    );
+    expect(regras).toBeDefined();
+    expect(regras?.period).toBe("2026");
+    expect(regras?.stack).toEqual(
+      expect.arrayContaining(["JUnit", "Mockito", "Claude Code"]),
+    );
+    expect(regras?.summary).toContain("41 testes unitários");
+    for (const item of caseStudies) {
+      expect(JSON.stringify(item), `aspas retas em ${item.slug}`).not.toContain(
+        '\\"',
+      );
+    }
     expect(getCaseStudyBySlug("slug-inexistente")).toBeUndefined();
   });
 

@@ -2,6 +2,68 @@ import type { CaseStudy } from "./types";
 
 export const caseStudies: readonly CaseStudy[] = [
   {
+    slug: "regras-negocio-testaveis-sistema-legado",
+    domain: "Regras de negócio",
+    shortTitle: "Regras de negócio testáveis em sistema legado",
+    title:
+      "Regras de negócio explícitas, testáveis e seguras em sistema acadêmico legado",
+    summary:
+      "Regras de prazo, de exibição de avisos e de modalidade isoladas e cobertas por 41 testes unitários, com controle de acesso por registro no portal do aluno.",
+    context:
+      "Módulos de solicitações acadêmicas, portal do aluno e relatórios de pesquisa em sistema corporativo legado de gestão universitária (ESIG Software).",
+    period: "2026",
+    role: "Desenvolvedor Full Stack (Java EE, JSF e PostgreSQL)",
+    stack: [
+      "Java",
+      "JSF/JSP",
+      "Hibernate/JPA",
+      "PostgreSQL",
+      "SQL",
+      "JUnit",
+      "Mockito",
+      "Claude Code",
+    ],
+    diagramTitle:
+      "Ciclo do requisito de negócio à regra explícita, testada e protegida",
+    diagramSummary:
+      "Requisito em linguagem de negócio, perguntas que ele não responde, regra isolada no domínio, testes de borda e de regressão e proteções contra falhas e acessos indevidos, antes do aceite do cliente.",
+    diagramNodes: [
+      {
+        label: "Requisito de negócio",
+        detail:
+          "Prazo entre o 3º e o 15º dia, avisos ao aluno e modalidade no relatório",
+      },
+      {
+        label: "Perguntas em aberto",
+        detail:
+          "Alteração posterior da análise, prazo de exibição dos avisos e dados legados",
+      },
+      {
+        label: "Regra no domínio",
+        detail:
+          "Comparação só de datas e classificação sem dependência de banco",
+      },
+      {
+        label: "Testes de borda e regressão",
+        detail:
+          "Limites do prazo, virada de ano, caso real do cliente e entradas nulas",
+      },
+      {
+        label: "Proteções e validação",
+        detail:
+          "Falha isolada no portal, checagem de posse (IDOR) e aceite do cliente",
+      },
+    ],
+    problem:
+      "Requisitos curtos, escritos em linguagem de negócio, deixavam de fora decisões que o código precisava tomar. A segunda chamada de provas deveria ser realizada “entre o 3º e o 15º dia após o deferimento”, mas a regra não dizia de quando contar o prazo se a análise fosse alterada depois, e o sistema aceitava até avaliações agendadas em data retroativa. O portal do aluno precisava avisar sobre mudanças nas solicitações de segunda chamada, com link direto para cada uma, mas a demanda não definia por quanto tempo cada aviso ficaria visível. Em um relatório de pesquisa, a modalidade de cada plano de trabalho tinha de ser derivada das opções marcadas no cadastro, que podiam vir vazias ou com mais de uma modalidade.",
+    constraints:
+      "Sistema legado em Java 7, com dependências congeladas e um padrão de customização que isola as alterações específicas da instituição no código de referência. Nenhuma das entregas podia alterar o banco de dados, e a página inicial do portal do aluno, onde os avisos aparecem, tem alto tráfego.",
+    solution:
+      "Implementei o prazo no domínio, comparando só datas e validando no servidor; quando a análise é alterada, ele passa a contar da nova data, por decisão com o PO. O caso real relatado pelo cliente virou teste de regressão. Os avisos seguem uma regra de exibição por status, isolada e testada, e, se a consulta falhar, o portal abre com a lista vazia. Como o aviso leva direto à solicitação, o servidor confere se ela pertence ao aluno logado antes de exibir, alterar ou remover (controle de acesso por registro, contra IDOR). No relatório, a regra do cliente (nenhuma ou mais de uma modalidade marcada resulta em “A DEFINIR”) ficou numa classe sem dependência de banco e tolerante a nulos, com as opções agregadas por subconsulta para não duplicar linhas. Usei o Claude Code como agente de apoio, com especificação por demanda e as restrições do projeto em um AGENTS.md.",
+    result:
+      "Prazo acadêmico, avisos no portal e relatório de pesquisa em produção após a homologação do cliente, com os casos de borda decididos de forma explícita, documentados e cobertos por testes.",
+  },
+  {
     slug: "motor-socioeconomico-auxilios",
     domain: "Assistência estudantil",
     shortTitle: "Motor socioeconômico e folha de auxílios",

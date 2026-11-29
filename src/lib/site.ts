@@ -5,7 +5,7 @@ const DEFAULT_SITE_URL = "https://ffilho.dev";
 
 export const SITE_NAME = `${profile.name} (${profile.handle})`;
 export const SITE_LOCALE = "pt_BR";
-export const SITE_LAST_MODIFIED = "2026-11-25";
+export const SITE_LAST_MODIFIED = "2026-11-29";
 /**
  * schema.org/DateTime (ISO 8601 com hora e fuso) exigido pelo Google em
  * `dateModified` de ProfilePage e Article. Derivado de SITE_LAST_MODIFIED
