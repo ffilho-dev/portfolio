@@ -1,6 +1,6 @@
 import { PDFDocument } from "pdf-lib";
 import { describe, expect, it } from "vitest";
-import { caseStudies } from "@/data/cases";
+import { getResumeCaseStudies } from "@/data/cases";
 import { buildResumeText, generateResumePdf, sanitizePdfText } from "@/lib/pdf";
 import { GET } from "@/app/curriculo.pdf/route";
 import { assertNoConfidentialContent } from "./confidentiality-guard";
@@ -55,9 +55,12 @@ describe("resume PDF generator", () => {
     expect(text).not.toContain("Live:");
     expect(text).not.toContain("120+");
     expect(text).not.toContain("2024-2026");
-    for (const study of caseStudies) {
+    for (const study of getResumeCaseStudies()) {
       expect(text).toContain(study.title);
     }
+    expect(text).not.toContain(
+      "Fluxos de pesquisa, extensão, bolsas e curricularização",
+    );
 
     assertNoConfidentialContent(text);
   });

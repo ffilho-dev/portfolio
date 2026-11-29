@@ -5,7 +5,7 @@ import {
   rgb,
   StandardFonts,
 } from "pdf-lib";
-import { caseStudies } from "@/data/cases";
+import { getResumeCaseStudies } from "@/data/cases";
 import { profile } from "@/data/profile";
 import { publicProjects } from "@/data/projects";
 import { aiPillars, skillGroups } from "@/data/skills";
@@ -191,7 +191,7 @@ function buildResumeDocumentModel(): ResumeDocumentModel {
           ],
           spaceAfter: 3,
         },
-        ...caseStudies.map((study, index) => ({
+        ...getResumeCaseStudies().map((study, index, resumeCases) => ({
           lines: [
             {
               text: sanitizePdfText(study.title),
@@ -217,7 +217,7 @@ function buildResumeDocumentModel(): ResumeDocumentModel {
               spaceBefore: 1.5,
             },
           ],
-          spaceAfter: index === caseStudies.length - 1 ? 3 : 4.5,
+          spaceAfter: index === resumeCases.length - 1 ? 3 : 4.5,
         })),
       ],
     },

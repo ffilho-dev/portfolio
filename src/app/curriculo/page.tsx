@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PrintButton } from "@/components/PrintButton";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { caseStudies } from "@/data/cases";
+import { getResumeCaseStudies } from "@/data/cases";
 import { profile } from "@/data/profile";
 import { publicProjects } from "@/data/projects";
 import { aiPillars, skillGroups } from "@/data/skills";
@@ -205,7 +205,7 @@ export default function CurriculoPage() {
                 universitária (2023–2026).
               </p>
               <div className="mt-4 space-y-4 print:mt-1.5 print:space-y-2">
-                {caseStudies.map((study) => (
+                {getResumeCaseStudies().map((study) => (
                   <article
                     key={study.slug}
                     className="print-entry print-avoid-break break-inside-avoid space-y-1 print:space-y-0.5"

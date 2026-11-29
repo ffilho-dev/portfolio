@@ -4,7 +4,7 @@ import CurriculoPage, {
   metadata as curriculoMetadata,
 } from "@/app/curriculo/page";
 import { PrintButton } from "@/components/PrintButton";
-import { caseStudies } from "@/data/cases";
+import { getResumeCaseStudies } from "@/data/cases";
 
 describe("CurriculoPage", () => {
   afterEach(() => {
@@ -57,12 +57,19 @@ describe("CurriculoPage", () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/\(2023–2026\)/)).toBeInTheDocument();
     expect(screen.queryByText(/2024–2026/)).not.toBeInTheDocument();
-    for (const study of caseStudies) {
+    const resumeCases = getResumeCaseStudies();
+    expect(resumeCases).toHaveLength(6);
+    for (const study of resumeCases) {
       expect(screen.getByRole("link", { name: study.title })).toHaveAttribute(
         "href",
         `/cases/${study.slug}`,
       );
     }
+    expect(
+      screen.queryByRole("link", {
+        name: "Fluxos de pesquisa, extensão, bolsas e curricularização",
+      }),
+    ).not.toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 2, name: "Formação acadêmica" }),
     ).toBeInTheDocument();

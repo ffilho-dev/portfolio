@@ -395,3 +395,30 @@ export const caseStudies: readonly CaseStudy[] = [
 export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
   return caseStudies.find((item) => item.slug === slug);
 }
+
+/** Number of case studies shown in the web resume and in the PDF. */
+export const RESUME_CASE_LIMIT = 6;
+
+function periodYears(period: string): { start: number; end: number } {
+  const years = (period.match(/\d{4}/g) ?? []).map(Number);
+  return { start: years[0] ?? 0, end: years[years.length - 1] ?? 0 };
+}
+
+/**
+ * Selects the most recent case studies for the resume: ranks by the period's
+ * final year, then its initial year, breaking ties by list order, and returns
+ * the selection in the original (home) order.
+ */
+export function getResumeCaseStudies(
+  limit: number = RESUME_CASE_LIMIT,
+  studies: readonly CaseStudy[] = caseStudies,
+): readonly CaseStudy[] {
+  const selected = new Set(
+    studies
+      .map((study, index) => ({ index, ...periodYears(study.period) }))
+      .sort((a, b) => b.end - a.end || b.start - a.start || a.index - b.index)
+      .slice(0, limit)
+      .map((item) => item.index),
+  );
+  return studies.filter((_, index) => selected.has(index));
+}

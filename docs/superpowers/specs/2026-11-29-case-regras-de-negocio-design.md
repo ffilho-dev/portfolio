@@ -20,6 +20,7 @@ As entregas estão em teste com o cliente. Por decisão de Francisco, o case é 
 
 - Novo registro em `src/data/cases.ts`, na 1ª posição da lista (mais recente), refletido automaticamente na home, em `/cases/[slug]`, na busca (`CommandMenu`), no cartão de stack, no currículo web, no PDF, no `sitemap.xml` e no JSON-LD.
 - `/curriculo.pdf` em até 2 páginas A4. Medição feita com um 7º case de tamanho realista: a 2ª página termina em ~625 pt de ~804 pt úteis.
+- Pedido de Francisco (2026-11-29): o currículo web e o PDF mostram só os 6 cases mais recentes (`getResumeCaseStudies` em `src/data/cases.ts`), ordenados pelo ano final do período, depois pelo inicial, com empate decidido pela ordem da home; a seleção aparece na ordem da home. Com 7 cases, sai “Fluxos de pesquisa, extensão, bolsas e curricularização”. A home, as páginas dos cases, a busca e o sitemap continuam com todos.
 - Testes com contagem fixa atualizados de 6 para 7 cases, mais um teste de renderização da nova página.
 - `SITE_LAST_MODIFIED` atualizado (e atualizado de novo no dia da publicação).
 
