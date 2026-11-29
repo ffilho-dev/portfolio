@@ -8,7 +8,7 @@ import { PortfolioOverlayProvider } from "@/components/PortfolioOverlayProvider"
 import { caseStudies } from "@/data/cases";
 import { profile } from "@/data/profile";
 import { skillGroups } from "@/data/skills";
-import { SITE_LAST_MODIFIED } from "@/lib/site";
+import { SITE_LAST_MODIFIED, SITE_LAST_MODIFIED_DATETIME } from "@/lib/site";
 import {
   buildCaseStudyJsonLd,
   buildCurriculoJsonLd,
@@ -83,7 +83,7 @@ describe("JSON-LD structured data", () => {
         "@id": "https://ffilho.dev/#profilepage",
         url: "https://ffilho.dev/",
         inLanguage: "pt-BR",
-        dateModified: SITE_LAST_MODIFIED,
+        dateModified: SITE_LAST_MODIFIED_DATETIME,
         isPartOf: { "@id": "https://ffilho.dev/#website" },
         mainEntity: { "@id": "https://ffilho.dev/#person" },
       }),
@@ -139,7 +139,7 @@ describe("JSON-LD structured data", () => {
         "@id": "https://ffilho.dev/curriculo#profilepage",
         url: "https://ffilho.dev/curriculo",
         inLanguage: "pt-BR",
-        dateModified: SITE_LAST_MODIFIED,
+        dateModified: SITE_LAST_MODIFIED_DATETIME,
         isPartOf: { "@id": "https://ffilho.dev/#website" },
       }),
     );
@@ -181,7 +181,7 @@ describe("JSON-LD structured data", () => {
         about: study.domain,
         keywords: study.stack.join(", "),
         inLanguage: "pt-BR",
-        dateModified: SITE_LAST_MODIFIED,
+        dateModified: SITE_LAST_MODIFIED_DATETIME,
         author: expect.objectContaining({
           "@type": "Person",
           "@id": "https://ffilho.dev/#person",
@@ -268,6 +268,16 @@ describe("JSON-LD structured data", () => {
     assertNoBlockedTokenHashes(allSerialized);
     expect(allSerialized).not.toMatch(/@gmail\.com/i);
     expect(allSerialized).not.toContain("francisco-fernandes-41793411a");
+  });
+});
+
+describe("JSON-LD dateModified", () => {
+  it("uses a full ISO 8601 DateTime with timezone offset, as required by schema.org/DateTime", () => {
+    expect(SITE_LAST_MODIFIED_DATETIME).toMatch(
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/,
+    );
+    expect(SITE_LAST_MODIFIED_DATETIME.startsWith(`${SITE_LAST_MODIFIED}T`)).toBe(true);
+    expect(Number.isNaN(Date.parse(SITE_LAST_MODIFIED_DATETIME))).toBe(false);
   });
 });
 

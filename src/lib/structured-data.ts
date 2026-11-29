@@ -6,7 +6,7 @@ import {
   getSiteUrl,
   normalizeUrl,
   SITE_DESCRIPTION,
-  SITE_LAST_MODIFIED,
+  SITE_LAST_MODIFIED_DATETIME,
   SITE_NAME,
 } from "@/lib/site";
 
@@ -102,7 +102,7 @@ export function buildHomeJsonLd(baseUrl?: string): JsonLdDocument {
         name: `${profile.name} — ${profile.title}`,
         description: SITE_DESCRIPTION,
         inLanguage: SITE_LANGUAGE,
-        dateModified: SITE_LAST_MODIFIED,
+        dateModified: SITE_LAST_MODIFIED_DATETIME,
         isPartOf: { "@id": `${url}/#website` },
         mainEntity: { "@id": `${url}/#person` },
       },
@@ -128,7 +128,7 @@ export function buildCurriculoJsonLd(baseUrl?: string): JsonLdDocument {
         name: `Currículo — ${profile.name}`,
         description: CURRICULO_DESCRIPTION,
         inLanguage: SITE_LANGUAGE,
-        dateModified: SITE_LAST_MODIFIED,
+        dateModified: SITE_LAST_MODIFIED_DATETIME,
         isPartOf: { "@id": `${url}/#website` },
         mainEntity: {
           "@type": "Person",
@@ -186,7 +186,7 @@ export function buildCaseStudyJsonLd(
         about: study.domain,
         keywords: study.stack.join(", "),
         inLanguage: SITE_LANGUAGE,
-        dateModified: SITE_LAST_MODIFIED,
+        dateModified: SITE_LAST_MODIFIED_DATETIME,
         author: {
           "@type": "Person",
           "@id": `${url}/#person`,

@@ -6,6 +6,12 @@ const DEFAULT_SITE_URL = "https://ffilho.dev";
 export const SITE_NAME = `${profile.name} (${profile.handle})`;
 export const SITE_LOCALE = "pt_BR";
 export const SITE_LAST_MODIFIED = "2026-11-25";
+/**
+ * schema.org/DateTime (ISO 8601 com hora e fuso) exigido pelo Google em
+ * `dateModified` de ProfilePage e Article. Derivado de SITE_LAST_MODIFIED
+ * no fuso de Brasília (UTC-03:00, sem horário de verão desde 2019).
+ */
+export const SITE_LAST_MODIFIED_DATETIME = `${SITE_LAST_MODIFIED}T00:00:00-03:00`;
 export const SITE_DESCRIPTION = `Portfólio técnico de ${profile.name} (${profile.handle}): mais de 6 anos em desenvolvimento de software, atuando em produção com Java, Spring Boot e PostgreSQL, além de React, Next.js, TypeScript e fluxo diário com IA.`;
 export const CURRICULO_DESCRIPTION = `Currículo profissional de ${profile.name} — ${profile.title}. Experiência em Java EE, Spring Boot, PostgreSQL, React, Next.js, TypeScript e fluxo com IA.`;
 export const OPEN_GRAPH_IMAGE_ALT = `${profile.name} — ${profile.title}`;
