@@ -29,7 +29,9 @@ vi.mock("next/navigation", () => ({
   },
 }));
 
-function getJsonLdScripts(container: HTMLElement): Array<Record<string, unknown>> {
+function getJsonLdScripts(
+  container: HTMLElement,
+): Array<Record<string, unknown>> {
   const scripts = Array.from(
     container.querySelectorAll('script[type="application/ld+json"]'),
   );
@@ -115,7 +117,9 @@ describe("JSON-LD structured data", () => {
 
     expect(person).not.toHaveProperty("image");
     expect(person).not.toHaveProperty("alumniOf");
-    expect(person?.knowsAbout).toEqual(skillGroups.flatMap((group) => group.items));
+    expect(person?.knowsAbout).toEqual(
+      skillGroups.flatMap((group) => group.items),
+    );
   });
 
   it("normalizes trailing slash on custom baseUrl in JSON-LD builders", () => {
@@ -276,7 +280,9 @@ describe("JSON-LD dateModified", () => {
     expect(SITE_LAST_MODIFIED_DATETIME).toMatch(
       /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/,
     );
-    expect(SITE_LAST_MODIFIED_DATETIME.startsWith(`${SITE_LAST_MODIFIED}T`)).toBe(true);
+    expect(
+      SITE_LAST_MODIFIED_DATETIME.startsWith(`${SITE_LAST_MODIFIED}T`),
+    ).toBe(true);
     expect(Number.isNaN(Date.parse(SITE_LAST_MODIFIED_DATETIME))).toBe(false);
   });
 });

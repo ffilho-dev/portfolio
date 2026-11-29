@@ -28,7 +28,10 @@ export const OS_REFERENCE_REGEX = /\bO\.?S\.?[_ -]?\d{1,4}\b/;
 export const INTERNAL_REST_PATH_REGEX =
   /(?:\/[a-z]+\/rest\/|(?:^|[\s(])\/[a-z]+\/[a-z]+_[a-z_]+)/i;
 
-export const FORBIDDEN_PATTERNS: ReadonlyArray<{ label: string; regex: RegExp }> = [
+export const FORBIDDEN_PATTERNS: ReadonlyArray<{
+  label: string;
+  regex: RegExp;
+}> = [
   { label: "Jira ticket key", regex: /\b[A-Z]{2,8}-\d{3,}\b/ },
   { label: "Internal OS reference", regex: OS_REFERENCE_REGEX },
   { label: "Internal corporate domain", regex: /esig\.com\.br/i },
@@ -56,7 +59,10 @@ export function assertNoBlockedTokenHashes(text: string): void {
   const tokens = normalized.toLowerCase().match(/[a-z0-9]+/g) ?? [];
   for (const token of tokens) {
     const digest = createHash("sha256").update(token).digest("hex");
-    expect(BLOCKED_TOKEN_HASHES.has(digest), "Blocked confidential token detected").toBe(false);
+    expect(
+      BLOCKED_TOKEN_HASHES.has(digest),
+      "Blocked confidential token detected",
+    ).toBe(false);
   }
 }
 

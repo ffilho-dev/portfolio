@@ -65,9 +65,16 @@ describe("shadcn/ui PT-BR localization and dialog accessibility", () => {
     });
     expect(closeButtons).toHaveLength(2);
     const iconCloseButton = dialog.querySelector('[data-slot="dialog-close"]');
-    expect(iconCloseButton).toHaveClass("size-8", "[@media(pointer:coarse)]:size-11");
-    expect(document.querySelector('[data-slot="dialog-overlay"]')).toHaveClass("no-print");
-    expect(screen.queryByRole("button", { name: /^close$/i })).not.toBeInTheDocument();
+    expect(iconCloseButton).toHaveClass(
+      "size-8",
+      "[@media(pointer:coarse)]:size-11",
+    );
+    expect(document.querySelector('[data-slot="dialog-overlay"]')).toHaveClass(
+      "no-print",
+    );
+    expect(
+      screen.queryByRole("button", { name: /^close$/i }),
+    ).not.toBeInTheDocument();
   });
 
   it("localizes SheetContent close button to PT-BR with accessible hit target and printable-safe overlay", () => {
@@ -85,9 +92,16 @@ describe("shadcn/ui PT-BR localization and dialog accessibility", () => {
     const sheet = screen.getByRole("dialog", { name: "Painel lateral" });
     const closeButton = within(sheet).getByRole("button", { name: "Fechar" });
     expect(closeButton).toBeInTheDocument();
-    expect(closeButton).toHaveClass("size-8", "[@media(pointer:coarse)]:size-11");
-    expect(document.querySelector('[data-slot="sheet-overlay"]')).toHaveClass("no-print");
-    expect(screen.queryByRole("button", { name: /^close$/i })).not.toBeInTheDocument();
+    expect(closeButton).toHaveClass(
+      "size-8",
+      "[@media(pointer:coarse)]:size-11",
+    );
+    expect(document.querySelector('[data-slot="sheet-overlay"]')).toHaveClass(
+      "no-print",
+    );
+    expect(
+      screen.queryByRole("button", { name: /^close$/i }),
+    ).not.toBeInTheDocument();
   });
 
   it("does not mount headings while CommandDialog is closed and exposes PT-BR labels when open", () => {
@@ -126,11 +140,15 @@ describe("shadcn/ui PT-BR localization and dialog accessibility", () => {
     expect(
       within(dialog).getByRole("listbox", { name: "Sugestões" }),
     ).toBeInTheDocument();
-    expect(within(dialog).queryByRole("listbox", { name: "Suggestions" })).not.toBeInTheDocument();
     expect(
-      dialog.querySelector('[data-slot="command"]'),
-    ).toHaveClass("**:data-[slot=command-input-wrapper]:pe-12");
-    expect(within(dialog).getByRole("button", { name: "Fechar" })).toBeInTheDocument();
+      within(dialog).queryByRole("listbox", { name: "Suggestions" }),
+    ).not.toBeInTheDocument();
+    expect(dialog.querySelector('[data-slot="command"]')).toHaveClass(
+      "**:data-[slot=command-input-wrapper]:pe-12",
+    );
+    expect(
+      within(dialog).getByRole("button", { name: "Fechar" }),
+    ).toBeInTheDocument();
   });
 
   it("localizes Toaster container and close button ARIA labels to PT-BR", async () => {
@@ -138,7 +156,9 @@ describe("shadcn/ui PT-BR localization and dialog accessibility", () => {
 
     const region = screen.getByRole("region", { name: /Notificações/i });
     expect(region).toBeInTheDocument();
-    expect(screen.queryByRole("region", { name: /Notifications/i })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("region", { name: /Notifications/i }),
+    ).not.toBeInTheDocument();
 
     act(() => {
       toast.success("Operação concluída");
@@ -147,7 +167,9 @@ describe("shadcn/ui PT-BR localization and dialog accessibility", () => {
     expect(
       await screen.findByRole("button", { name: "Fechar notificação" }),
     ).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Close toast" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Close toast" }),
+    ).not.toBeInTheDocument();
   });
 
   it("allows horizontal line TabsList to size to content without locking height to h-9", () => {
@@ -163,8 +185,12 @@ describe("shadcn/ui PT-BR localization and dialog accessibility", () => {
     );
 
     const tablist = screen.getByRole("tablist", { name: "Abas de exemplo" });
-    expect(tablist).toHaveClass("group-data-[orientation=horizontal]/tabs:h-auto");
-    expect(tablist.className).not.toContain("group-data-[orientation=horizontal]/tabs:h-9");
+    expect(tablist).toHaveClass(
+      "group-data-[orientation=horizontal]/tabs:h-auto",
+    );
+    expect(tablist.className).not.toContain(
+      "group-data-[orientation=horizontal]/tabs:h-9",
+    );
   });
 
   it("allows overriding closeLabel on DialogContent, DialogFooter, and SheetContent", () => {
@@ -180,8 +206,12 @@ describe("shadcn/ui PT-BR localization and dialog accessibility", () => {
       </Dialog>,
     );
 
-    expect(screen.getByRole("button", { name: "Fechar janela" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Encerrar" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Fechar janela" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Encerrar" }),
+    ).toBeInTheDocument();
 
     rerender(
       <Sheet open>
@@ -194,6 +224,8 @@ describe("shadcn/ui PT-BR localization and dialog accessibility", () => {
       </Sheet>,
     );
 
-    expect(screen.getByRole("button", { name: "Fechar painel" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Fechar painel" }),
+    ).toBeInTheDocument();
   });
 });

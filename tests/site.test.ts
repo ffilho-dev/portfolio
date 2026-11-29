@@ -18,7 +18,10 @@ describe("site metadata and url helpers", () => {
 
   it("prefixes VERCEL_URL with https in preview or non-production environments", () => {
     expect(
-      getSiteUrl({ VERCEL_ENV: "preview", VERCEL_URL: "portfolio-ffilho.vercel.app" }),
+      getSiteUrl({
+        VERCEL_ENV: "preview",
+        VERCEL_URL: "portfolio-ffilho.vercel.app",
+      }),
     ).toBe("https://portfolio-ffilho.vercel.app");
     expect(getSiteUrl({ VERCEL_URL: "portfolio-ffilho.vercel.app" })).toBe(
       "https://portfolio-ffilho.vercel.app",
@@ -27,14 +30,19 @@ describe("site metadata and url helpers", () => {
 
   it("uses https://ffilho.dev in production and as default fallback", () => {
     expect(
-      getSiteUrl({ VERCEL_ENV: "production", VERCEL_URL: "portfolio-ffilho.vercel.app" }),
+      getSiteUrl({
+        VERCEL_ENV: "production",
+        VERCEL_URL: "portfolio-ffilho.vercel.app",
+      }),
     ).toBe("https://ffilho.dev");
     expect(getSiteUrl({})).toBe("https://ffilho.dev");
   });
 
   it("formats display URLs cleanly without scheme, www, or trailing slash", () => {
     expect(
-      formatDisplayUrl("https://www.linkedin.com/in/francisco-filho-41793411a/"),
+      formatDisplayUrl(
+        "https://www.linkedin.com/in/francisco-filho-41793411a/",
+      ),
     ).toBe("linkedin.com/in/francisco-filho-41793411a");
   });
 
@@ -52,7 +60,11 @@ describe("site metadata and url helpers", () => {
     expect(meta.alternates?.canonical).toBe("/curriculo");
     expect(meta.openGraph?.locale).toBe("pt_BR");
     expect(meta.openGraph?.images).toEqual([
-      expect.objectContaining({ url: "/opengraph-image", width: 1200, height: 630 }),
+      expect.objectContaining({
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+      }),
     ]);
     expect(meta.twitter).toEqual(
       expect.objectContaining({

@@ -46,7 +46,10 @@ export function CertificationDialog() {
 
         <Separator />
 
-        <ol role="list" className="grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-2">
+        <ol
+          role="list"
+          className="grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-2"
+        >
           {featuredCertification.modules.map((moduleName, index) => (
             <li
               key={moduleName}

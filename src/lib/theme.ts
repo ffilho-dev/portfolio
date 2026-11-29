@@ -35,7 +35,9 @@ function detectSystemPrefersDark(targetDoc: Document): boolean {
  * Safely reads a stored color-scheme override ("light" or "dark"),
  * returning null if unset, invalid, or blocked by storage restrictions.
  */
-export function readStoredScheme(storage?: Storage): ColorSchemePreference | null {
+export function readStoredScheme(
+  storage?: Storage,
+): ColorSchemePreference | null {
   try {
     const target = resolveStorage(storage);
     if (!target) {

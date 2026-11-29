@@ -7,7 +7,9 @@ import { assertNoConfidentialContent } from "./confidentiality-guard";
 
 describe("resume PDF generator", () => {
   it("normalizes non-WinAnsi symbols safely while preserving Portuguese diacritics", () => {
-    expect(sanitizePdfText("Ação → Próximo ↳ “ok”")).toBe('Ação -> Próximo - "ok"');
+    expect(sanitizePdfText("Ação → Próximo ↳ “ok”")).toBe(
+      'Ação -> Próximo - "ok"',
+    );
     expect(sanitizePdfText("Item • ‘aspas’ – travessão — fim… 🚀")).toBe(
       "Item - 'aspas' - travessão - fim... ",
     );
@@ -38,7 +40,9 @@ describe("resume PDF generator", () => {
     expect(text).not.toContain("Inglês");
     expect(text).toContain("curso.dev");
     expect(text).toContain("81h");
-    expect(text).toContain("https://curso.dev/certificados/19acb84f-0036-43b6-bc20-fc39d7e4fa29");
+    expect(text).toContain(
+      "https://curso.dev/certificados/19acb84f-0036-43b6-bc20-fc39d7e4fa29",
+    );
     expect(text).toContain("Rocketseat");
     expect(text).toContain("Alura");
     expect(text).toContain("balta.io");

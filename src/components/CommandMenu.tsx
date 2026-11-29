@@ -64,7 +64,9 @@ export function CommandMenu() {
 
   const handleToggleTheme = () => {
     const next = toggleDocumentTheme();
-    toast.success(next === "dark" ? "Tema escuro ativado" : "Tema claro ativado");
+    toast.success(
+      next === "dark" ? "Tema escuro ativado" : "Tema claro ativado",
+    );
   };
 
   const themeActionLabel =
@@ -96,7 +98,9 @@ export function CommandMenu() {
                 className="size-4 shrink-0"
                 strokeWidth={1.75}
               />
-              <span className="min-w-0 flex-1 truncate">{study.shortTitle}</span>
+              <span className="min-w-0 flex-1 truncate">
+                {study.shortTitle}
+              </span>
               <Badge variant="secondary" className="shrink-0 text-[11px]">
                 {study.domain}
               </Badge>
@@ -114,11 +118,7 @@ export function CommandMenu() {
               keywords={[...project.stack, project.description]}
               onSelect={() =>
                 runAndClose(() => {
-                  window.open(
-                    project.repoUrl,
-                    "_blank",
-                    "noopener,noreferrer",
-                  );
+                  window.open(project.repoUrl, "_blank", "noopener,noreferrer");
                 })
               }
               className="cursor-pointer"
@@ -155,7 +155,9 @@ export function CommandMenu() {
               strokeWidth={1.75}
             />
             <span>Início</span>
-            <CommandShortcut className="font-mono tracking-normal">/</CommandShortcut>
+            <CommandShortcut className="font-mono tracking-normal">
+              /
+            </CommandShortcut>
           </CommandItem>
 
           <CommandItem

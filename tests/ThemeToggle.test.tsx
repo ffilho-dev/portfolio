@@ -31,10 +31,16 @@ describe("ThemeToggle", () => {
             : false;
         },
         media: query,
-        addEventListener: (_type: string, listener: (event: MediaQueryListEvent) => void) => {
+        addEventListener: (
+          _type: string,
+          listener: (event: MediaQueryListEvent) => void,
+        ) => {
           mediaListeners.push(listener);
         },
-        removeEventListener: (_type: string, listener: (event: MediaQueryListEvent) => void) => {
+        removeEventListener: (
+          _type: string,
+          listener: (event: MediaQueryListEvent) => void,
+        ) => {
           mediaListeners = mediaListeners.filter((item) => item !== listener);
         },
       })),
@@ -44,11 +50,15 @@ describe("ThemeToggle", () => {
   it("toggles meta color-scheme, .dark class, and persists override", async () => {
     const user = userEvent.setup();
     render(<ThemeToggle />);
-    const button = screen.getByRole("button", { name: /alternar para tema escuro/i });
+    const button = screen.getByRole("button", {
+      name: /alternar para tema escuro/i,
+    });
     expect(document.documentElement.classList.contains("dark")).toBe(false);
 
     await user.click(button);
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+    const meta = document.querySelector<HTMLMetaElement>(
+      'meta[name="color-scheme"]',
+    );
     expect(meta?.content).toBe("dark");
     expect(localStorage.getItem("color-scheme")).toBe("dark");
     expect(document.documentElement.classList.contains("dark")).toBe(true);
@@ -67,7 +77,9 @@ describe("ThemeToggle", () => {
     const button = screen.getByRole("button");
     await user.click(button);
 
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+    const meta = document.querySelector<HTMLMetaElement>(
+      'meta[name="color-scheme"]',
+    );
     expect(meta?.content).toBe("dark");
     expect(document.documentElement.classList.contains("dark")).toBe(true);
 
@@ -75,7 +87,9 @@ describe("ThemeToggle", () => {
     render(<ThemeToggle />);
     expect(meta?.content).toBe("dark");
     expect(document.documentElement.classList.contains("dark")).toBe(true);
-    expect(screen.getByRole("button", { name: /alternar para tema claro/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /alternar para tema claro/i }),
+    ).toBeInTheDocument();
 
     vi.restoreAllMocks();
   });
@@ -83,13 +97,19 @@ describe("ThemeToggle", () => {
   it("clears stored override when toggling back to match system preference", async () => {
     const user = userEvent.setup();
     render(<ThemeToggle />);
-    const button = screen.getByRole("button", { name: /alternar para tema escuro/i });
+    const button = screen.getByRole("button", {
+      name: /alternar para tema escuro/i,
+    });
     await user.click(button);
     expect(localStorage.getItem("color-scheme")).toBe("dark");
 
-    const revertButton = screen.getByRole("button", { name: /alternar para tema claro/i });
+    const revertButton = screen.getByRole("button", {
+      name: /alternar para tema claro/i,
+    });
     await user.click(revertButton);
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+    const meta = document.querySelector<HTMLMetaElement>(
+      'meta[name="color-scheme"]',
+    );
     expect(meta?.content).toBe("light dark");
     expect(localStorage.getItem("color-scheme")).toBeNull();
   });
@@ -97,7 +117,9 @@ describe("ThemeToggle", () => {
   it("does not clear stored preference when OS preference changes to match", async () => {
     const user = userEvent.setup();
     render(<ThemeToggle />);
-    await user.click(screen.getByRole("button", { name: /alternar para tema escuro/i }));
+    await user.click(
+      screen.getByRole("button", { name: /alternar para tema escuro/i }),
+    );
     expect(localStorage.getItem("color-scheme")).toBe("dark");
 
     act(() => {
@@ -107,14 +129,18 @@ describe("ThemeToggle", () => {
       }
     });
 
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+    const meta = document.querySelector<HTMLMetaElement>(
+      'meta[name="color-scheme"]',
+    );
     expect(localStorage.getItem("color-scheme")).toBe("dark");
     expect(meta?.content).toBe("dark");
   });
 
   it("updates aria-label and .dark class when OS preference flips while stored preference is null", () => {
     render(<ThemeToggle />);
-    expect(screen.getByRole("button", { name: /alternar para tema escuro/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /alternar para tema escuro/i }),
+    ).toBeInTheDocument();
     expect(document.documentElement.classList.contains("dark")).toBe(false);
 
     act(() => {
@@ -126,7 +152,9 @@ describe("ThemeToggle", () => {
 
     expect(localStorage.getItem("color-scheme")).toBeNull();
     expect(document.documentElement.classList.contains("dark")).toBe(true);
-    expect(screen.getByRole("button", { name: /alternar para tema claro/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /alternar para tema claro/i }),
+    ).toBeInTheDocument();
 
     act(() => {
       systemPrefersDark = false;
@@ -136,7 +164,9 @@ describe("ThemeToggle", () => {
     });
 
     expect(document.documentElement.classList.contains("dark")).toBe(false);
-    expect(screen.getByRole("button", { name: /alternar para tema escuro/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /alternar para tema escuro/i }),
+    ).toBeInTheDocument();
   });
 
   it("syncs theme override across tabs via window storage event", () => {
@@ -150,10 +180,14 @@ describe("ThemeToggle", () => {
       );
     });
 
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+    const meta = document.querySelector<HTMLMetaElement>(
+      'meta[name="color-scheme"]',
+    );
     expect(meta?.content).toBe("dark");
     expect(document.documentElement.classList.contains("dark")).toBe(true);
-    expect(screen.getByRole("button", { name: /alternar para tema claro/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /alternar para tema claro/i }),
+    ).toBeInTheDocument();
   });
 
   it("exposes useResolvedTheme and toggleDocumentTheme synchronized with the store", () => {
@@ -174,7 +208,8 @@ describe("ThemeToggle", () => {
     expect(screen.getByTestId("resolved-theme")).toHaveTextContent("dark");
     expect(document.documentElement.classList.contains("dark")).toBe(true);
     expect(
-      document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')?.content,
+      document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')
+        ?.content,
     ).toBe("dark");
   });
 });

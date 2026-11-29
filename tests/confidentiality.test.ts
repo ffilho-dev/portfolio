@@ -20,7 +20,13 @@ function collectStrings(value: unknown): string[] {
 }
 
 describe("NDA and confidentiality guard", () => {
-  const allText = collectStrings({ profile, caseStudies, publicProjects, skillGroups, aiPillars }).join("\n");
+  const allText = collectStrings({
+    profile,
+    caseStudies,
+    publicProjects,
+    skillGroups,
+    aiPillars,
+  }).join("\n");
 
   it("matches zero forbidden internal patterns", () => {
     assertNoForbiddenPatterns(allText);

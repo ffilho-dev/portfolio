@@ -1,15 +1,15 @@
-"use client"
+"use client";
 
-import { cn } from "cn"
+import { cn } from "cn";
 import {
   CircleCheckIcon,
   InfoIcon,
   Loader2Icon,
   OctagonXIcon,
   TriangleAlertIcon,
-} from "lucide-react"
-import { Toaster as Sonner, type ToasterProps } from "sonner"
-import { useResolvedTheme } from "@/components/ThemeToggle"
+} from "lucide-react";
+import { Toaster as Sonner, type ToasterProps } from "sonner";
+import { useResolvedTheme } from "@/components/ThemeToggle";
 
 const Toaster = ({
   className,
@@ -17,7 +17,7 @@ const Toaster = ({
   toastOptions,
   ...props
 }: ToasterProps) => {
-  const resolvedTheme = useResolvedTheme()
+  const resolvedTheme = useResolvedTheme();
 
   return (
     <Sonner
@@ -46,7 +46,7 @@ const Toaster = ({
       }
       {...props}
     />
-  )
-}
+  );
+};
 
-export { Toaster }
+export { Toaster };

@@ -54,9 +54,7 @@ export function getSiteUrl(
 
   const vercelUrl = env.VERCEL_URL ? normalizeUrl(env.VERCEL_URL) : "";
   if (vercelUrl) {
-    return /^https?:\/\//i.test(vercelUrl)
-      ? vercelUrl
-      : `https://${vercelUrl}`;
+    return /^https?:\/\//i.test(vercelUrl) ? vercelUrl : `https://${vercelUrl}`;
   }
 
   return DEFAULT_SITE_URL;
@@ -76,7 +74,10 @@ export function formatDisplayUrl(url: string): string {
  * Normalizes a label into an ASCII slug suitable for DOM element IDs.
  */
 export function slugifyId(value: string): string {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }
 
 /**

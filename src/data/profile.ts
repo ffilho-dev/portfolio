@@ -84,7 +84,8 @@ export const profile: Profile = {
     issuer: "curso.dev (Filipe Deschamps)",
     hours: 81,
     issuedAt: "06/04/2026",
-    verifyUrl: "https://curso.dev/certificados/19acb84f-0036-43b6-bc20-fc39d7e4fa29",
+    verifyUrl:
+      "https://curso.dev/certificados/19acb84f-0036-43b6-bc20-fc39d7e4fa29",
     modules: [
       "Git e Controle de Versão",
       "GitHub e Gestão de Projetos",

@@ -1,5 +1,12 @@
 import { useEffect } from "react";
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -102,27 +109,39 @@ describe("Global overlays and shell", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /buscar/i }));
-    const dialogFromClick = screen.getByRole("dialog", { name: /paleta de comandos/i });
+    const dialogFromClick = screen.getByRole("dialog", {
+      name: /paleta de comandos/i,
+    });
     expect(dialogFromClick).toBeInTheDocument();
     expect(
       within(dialogFromClick).getByText("Estudos de caso em produção"),
     ).toBeInTheDocument();
-    expect(within(dialogFromClick).getByText("Projetos públicos")).toBeInTheDocument();
+    expect(
+      within(dialogFromClick).getByText("Projetos públicos"),
+    ).toBeInTheDocument();
     expect(within(dialogFromClick).getByText("Navegação")).toBeInTheDocument();
-    expect(within(dialogFromClick).getByText("Ações rápidas")).toBeInTheDocument();
+    expect(
+      within(dialogFromClick).getByText("Ações rápidas"),
+    ).toBeInTheDocument();
 
     for (const study of caseStudies) {
-      expect(within(dialogFromClick).getByText(study.shortTitle)).toBeInTheDocument();
+      expect(
+        within(dialogFromClick).getByText(study.shortTitle),
+      ).toBeInTheDocument();
     }
     for (const project of publicProjects) {
-      expect(within(dialogFromClick).getByText(project.name)).toBeInTheDocument();
+      expect(
+        within(dialogFromClick).getByText(project.name),
+      ).toBeInTheDocument();
     }
 
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
     fireEvent.keyDown(document, { key: "k", ctrlKey: true });
-    expect(screen.getByRole("dialog", { name: /paleta de comandos/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("dialog", { name: /paleta de comandos/i }),
+    ).toBeInTheDocument();
   });
 
   it("closes CommandMenu and opens CertificationDialog with all 16 numbered modules and verify link", async () => {
@@ -212,7 +231,9 @@ describe("Global overlays and shell", () => {
     expect(header?.className).not.toMatch(/(?:^|\s)sticky(?:\s|$)/);
     expect(header?.innerHTML).not.toMatch(/(?:^|[\s"])order-/);
     expect(footer).toHaveClass("no-print");
-    const brandLink = within(header!).getByRole("link", { name: profile.handle });
+    const brandLink = within(header!).getByRole("link", {
+      name: profile.handle,
+    });
     expect(brandLink).toHaveAttribute("href", "/");
     const brandMark = brandLink.querySelector('svg[data-slot="brand-mark"]');
     expect(brandMark).not.toBeNull();
@@ -222,7 +243,9 @@ describe("Global overlays and shell", () => {
     expect(brandMark?.innerHTML).toContain(
       "M15 9H24V12.5H18.5V15H23V18.5H18.5V23H15V9Z",
     );
-    const headerWhatsapp = within(header!).getByRole("link", { name: /whatsapp/i });
+    const headerWhatsapp = within(header!).getByRole("link", {
+      name: /whatsapp/i,
+    });
     expect(headerWhatsapp).toHaveAttribute("href", profile.contact.whatsappUrl);
     expect(headerWhatsapp).toHaveClass("hidden", "lg:inline-flex");
     expect(
@@ -254,12 +277,18 @@ describe("Global overlays and shell", () => {
     );
 
     await user.type(input, "MARC21");
-    expect(screen.getByText("Saneamento MARC21 e biblioteca")).toBeInTheDocument();
-    expect(screen.queryByText("Motor socioeconômico e folha de auxílios")).not.toBeInTheDocument();
+    expect(
+      screen.getByText("Saneamento MARC21 e biblioteca"),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText("Motor socioeconômico e folha de auxílios"),
+    ).not.toBeInTheDocument();
 
     await user.clear(input);
     await user.type(input, "termo-inexistente-xyz");
-    expect(screen.getByText("Nenhum resultado encontrado.")).toBeInTheDocument();
+    expect(
+      screen.getByText("Nenhum resultado encontrado."),
+    ).toBeInTheDocument();
   });
 
   it("enforces mutual exclusion between CertificationDialog and CommandMenu across Ctrl+K, programmatic setters, and openCase", () => {
@@ -268,7 +297,9 @@ describe("Global overlays and shell", () => {
       controls = value;
     });
 
-    expect(screen.getByTestId("overlay-state")).toHaveTextContent("false:false");
+    expect(screen.getByTestId("overlay-state")).toHaveTextContent(
+      "false:false",
+    );
 
     // Open CertificationDialog first
     act(() => {
@@ -288,7 +319,9 @@ describe("Global overlays and shell", () => {
       screen.getByRole("dialog", { name: /paleta de comandos/i }),
     ).toBeInTheDocument();
     expect(
-      screen.queryByRole("dialog", { name: profile.featuredCertification.title }),
+      screen.queryByRole("dialog", {
+        name: profile.featuredCertification.title,
+      }),
     ).not.toBeInTheDocument();
 
     // Calling setCertDialogOpen(true) while CommandMenu is open must close CommandMenu
@@ -317,9 +350,13 @@ describe("Global overlays and shell", () => {
     act(() => {
       controls.openCase("motor-socioeconomico-auxilios");
     });
-    expect(screen.getByTestId("overlay-state")).toHaveTextContent("false:false");
+    expect(screen.getByTestId("overlay-state")).toHaveTextContent(
+      "false:false",
+    );
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(pushMock).toHaveBeenCalledWith("/cases/motor-socioeconomico-auxilios");
+    expect(pushMock).toHaveBeenCalledWith(
+      "/cases/motor-socioeconomico-auxilios",
+    );
 
     // Calling openCommand() while CertificationDialog is open must also close CertificationDialog
     act(() => {

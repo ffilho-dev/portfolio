@@ -1,4 +1,10 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import HomePage from "@/app/page";
@@ -41,7 +47,9 @@ describe("HomePage", () => {
   it("renders Bento hero, 3 metrics, direct channels, 6 section anchors, and 4 public projects without legacy email or LinkedIn", () => {
     const { container } = renderHome();
 
-    expect(screen.getByRole("heading", { level: 1, name: "Francisco Filho" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Francisco Filho" }),
+    ).toBeInTheDocument();
     expect(screen.getByText("Desenvolvedor Full Stack")).toBeInTheDocument();
     expect(screen.getByText(/presencial/i)).toBeInTheDocument();
     expect(screen.queryByText(/Inglês/i)).not.toBeInTheDocument();
@@ -51,7 +59,14 @@ describe("HomePage", () => {
     expect(screen.getByText("250+ entregas")).toBeInTheDocument();
     expect(screen.getByText(/ciclo 2023–2026/i)).toBeInTheDocument();
 
-    for (const id of ["cases", "ia", "projetos", "stack", "trajetoria", "contato"]) {
+    for (const id of [
+      "cases",
+      "ia",
+      "projetos",
+      "stack",
+      "trajetoria",
+      "contato",
+    ]) {
       expect(container.querySelector(`section#${id}`)).toBeInTheDocument();
     }
 
@@ -61,16 +76,16 @@ describe("HomePage", () => {
       expect(link).toHaveAttribute("href", "https://wa.me/5584994980792");
     }
 
-    expect(screen.getByRole("link", { name: /baixar currículo/i })).toHaveAttribute(
-      "href",
-      "/curriculo.pdf",
-    );
-    expect(screen.getByRole("link", { name: /ver currículo/i })).toHaveAttribute(
-      "href",
-      "/curriculo",
-    );
+    expect(
+      screen.getByRole("link", { name: /baixar currículo/i }),
+    ).toHaveAttribute("href", "/curriculo.pdf");
+    expect(
+      screen.getByRole("link", { name: /ver currículo/i }),
+    ).toHaveAttribute("href", "/curriculo");
 
-    const emailLinks = screen.getAllByRole("link", { name: "contato@ffilho.dev" });
+    const emailLinks = screen.getAllByRole("link", {
+      name: "contato@ffilho.dev",
+    });
     expect(emailLinks.length).toBeGreaterThanOrEqual(1);
     for (const link of emailLinks) {
       expect(link).toHaveAttribute("href", "mailto:contato@ffilho.dev");
@@ -90,25 +105,36 @@ describe("HomePage", () => {
     expect(screen.queryByText(/@gmail\.com/i)).not.toBeInTheDocument();
     expect(container.innerHTML).not.toContain("francisco-fernandes-41793411a");
 
-    const projetosSection = container.querySelector("section#projetos") as HTMLElement;
-    expect(within(projetosSection).getByText("clone-tabnews")).toBeInTheDocument();
+    const projetosSection = container.querySelector(
+      "section#projetos",
+    ) as HTMLElement;
     expect(
-      within(projetosSection).getByRole("link", { name: /em produção clone-tabnews/i }),
-    ).toHaveAttribute(
-      "href",
-      "https://clone-tabnews-gamma-wheat.vercel.app",
-    );
-    expect(within(projetosSection).getByText("ProjetoEsigGroup")).toBeInTheDocument();
-    expect(within(projetosSection).getByText("BotRegistroImoveisBrasil")).toBeInTheDocument();
+      within(projetosSection).getByText("clone-tabnews"),
+    ).toBeInTheDocument();
+    expect(
+      within(projetosSection).getByRole("link", {
+        name: /em produção clone-tabnews/i,
+      }),
+    ).toHaveAttribute("href", "https://clone-tabnews-gamma-wheat.vercel.app");
+    expect(
+      within(projetosSection).getByText("ProjetoEsigGroup"),
+    ).toBeInTheDocument();
+    expect(
+      within(projetosSection).getByText("BotRegistroImoveisBrasil"),
+    ).toBeInTheDocument();
     expect(within(projetosSection).getByText("portfolio")).toBeInTheDocument();
-    expect(within(projetosSection).getAllByText(/conta anterior no GitHub/i)).toHaveLength(2);
+    expect(
+      within(projetosSection).getAllByText(/conta anterior no GitHub/i),
+    ).toHaveLength(2);
   });
 
   it("renders all 6 direct case links and inspect buttons, and filters cases by stack via ToggleGroup", async () => {
     const user = userEvent.setup();
     const { container } = renderHome();
 
-    const casesSection = container.querySelector("section#cases") as HTMLElement;
+    const casesSection = container.querySelector(
+      "section#cases",
+    ) as HTMLElement;
     const caseLinks = within(casesSection).getAllByRole("link", {
       name: /ler estudo completo/i,
     });
@@ -124,7 +150,9 @@ describe("HomePage", () => {
     expect(inspectButtons).toHaveLength(6);
     expect(within(casesSection).getAllByRole("img")).toHaveLength(6);
 
-    await user.click(within(casesSection).getByRole("radio", { name: "PostgreSQL" }));
+    await user.click(
+      within(casesSection).getByRole("radio", { name: "PostgreSQL" }),
+    );
     const postgresLinks = within(casesSection).getAllByRole("link", {
       name: /ler estudo completo/i,
     });
@@ -133,19 +161,28 @@ describe("HomePage", () => {
     );
     expect(postgresLinks).toHaveLength(6);
 
-    await user.click(within(casesSection).getByRole("radio", { name: "APIs REST/JSON" }));
+    await user.click(
+      within(casesSection).getByRole("radio", { name: "APIs REST/JSON" }),
+    );
     const restLinks = within(casesSection).getAllByRole("link", {
       name: /ler estudo completo/i,
     });
     expect(restLinks).toHaveLength(1);
-    expect(restLinks[0]).toHaveAttribute("href", "/cases/apis-rest-sistema-academico");
+    expect(restLinks[0]).toHaveAttribute(
+      "href",
+      "/cases/apis-rest-sistema-academico",
+    );
     expect(
       within(casesSection).getByText(/APIs REST para matrícula, frequência/i),
     ).toBeInTheDocument();
 
-    await user.click(within(casesSection).getByRole("radio", { name: "Todos" }));
+    await user.click(
+      within(casesSection).getByRole("radio", { name: "Todos" }),
+    );
     expect(
-      within(casesSection).getAllByRole("link", { name: /ler estudo completo/i }),
+      within(casesSection).getAllByRole("link", {
+        name: /ler estudo completo/i,
+      }),
     ).toHaveLength(6);
   });
 
@@ -153,7 +190,9 @@ describe("HomePage", () => {
     const user = userEvent.setup();
     const { container } = renderHome();
 
-    const casesSection = container.querySelector("section#cases") as HTMLElement;
+    const casesSection = container.querySelector(
+      "section#cases",
+    ) as HTMLElement;
     const inspectButtons = within(casesSection).getAllByRole("button", {
       name: /ver resumo/i,
     });
@@ -164,7 +203,9 @@ describe("HomePage", () => {
     const sheet = screen.getByRole("dialog", { name: firstStudy.title });
     expect(sheet).toBeInTheDocument();
     expect(within(sheet).getByText(firstStudy.context)).toBeInTheDocument();
-    expect(within(sheet).getByText(firstStudy.diagramSummary)).toBeInTheDocument();
+    expect(
+      within(sheet).getByText(firstStudy.diagramSummary),
+    ).toBeInTheDocument();
     expect(within(sheet).getByText(firstStudy.problem)).toBeInTheDocument();
     expect(within(sheet).getByText(firstStudy.constraints)).toBeInTheDocument();
     expect(within(sheet).getByText(firstStudy.solution)).toBeInTheDocument();
@@ -199,10 +240,14 @@ describe("HomePage", () => {
       }),
     );
 
-    const updatedSheet = screen.getByRole("dialog", { name: secondStudy.title });
+    const updatedSheet = screen.getByRole("dialog", {
+      name: secondStudy.title,
+    });
     expect(updatedSheet).toBeInTheDocument();
     expect(
-      within(updatedSheet).getByRole("link", { name: /abrir página completa/i }),
+      within(updatedSheet).getByRole("link", {
+        name: /abrir página completa/i,
+      }),
     ).toHaveAttribute("href", `/cases/${secondStudy.slug}`);
     expect(
       within(updatedSheet).getByText(secondStudy.diagramNodes[0].detail),
@@ -214,13 +259,17 @@ describe("HomePage", () => {
     await user.click(updatedStep2Button);
     expect(updatedStep2Button).toHaveAttribute("aria-pressed", "true");
 
-    await user.click(within(updatedSheet).getByRole("button", { name: "Fechar" }));
+    await user.click(
+      within(updatedSheet).getByRole("button", { name: "Fechar" }),
+    );
     expect(
       screen.queryByRole("dialog", { name: secondStudy.title }),
     ).not.toBeInTheDocument();
 
     await user.click(inspectButtons[1]);
-    const reopenedSheet = screen.getByRole("dialog", { name: secondStudy.title });
+    const reopenedSheet = screen.getByRole("dialog", {
+      name: secondStudy.title,
+    });
     const reopenedStep1Button = within(reopenedSheet).getByRole("button", {
       name: (name) => name.includes(secondStudy.diagramNodes[0].label),
     });
@@ -240,7 +289,9 @@ describe("HomePage", () => {
     });
     expect(tablist).toHaveClass("overflow-visible", "flex-wrap");
     expect(tablist.className).not.toContain("overflow-x-auto");
-    expect(within(iaSection).getByText(aiPillars[0].description)).toBeInTheDocument();
+    expect(
+      within(iaSection).getByText(aiPillars[0].description),
+    ).toBeInTheDocument();
 
     const verificationPillar = aiPillars[2];
     const verificationTab = within(iaSection).getByRole("tab", {
@@ -249,7 +300,9 @@ describe("HomePage", () => {
     await user.click(verificationTab);
 
     expect(verificationTab).toHaveAttribute("aria-selected", "true");
-    expect(within(iaSection).getByText(verificationPillar.title)).toBeInTheDocument();
+    expect(
+      within(iaSection).getByText(verificationPillar.title),
+    ).toBeInTheDocument();
     expect(
       within(iaSection).getByText(verificationPillar.description),
     ).toBeInTheDocument();
@@ -262,7 +315,9 @@ describe("HomePage", () => {
     const user = userEvent.setup();
     const { container } = renderHome();
 
-    const stackSection = container.querySelector("section#stack") as HTMLElement;
+    const stackSection = container.querySelector(
+      "section#stack",
+    ) as HTMLElement;
     const liveStatus = within(stackSection).getByRole("status");
     expect(liveStatus).toHaveAttribute("aria-live", "polite");
     expect(liveStatus).toHaveTextContent("");
@@ -280,7 +335,9 @@ describe("HomePage", () => {
       }),
     ).toBeInTheDocument();
     expect(within(stackSection).getByText("clone-tabnews")).toBeInTheDocument();
-    expect(within(stackSection).getByText("ProjetoEsigGroup")).toBeInTheDocument();
+    expect(
+      within(stackSection).getByText("ProjetoEsigGroup"),
+    ).toBeInTheDocument();
 
     await user.click(
       within(stackSection).getByRole("button", {
@@ -311,8 +368,12 @@ describe("HomePage", () => {
     const user = userEvent.setup();
     const { container } = renderHome();
 
-    const trajSection = container.querySelector("section#trajetoria") as HTMLElement;
-    expect(within(trajSection).getAllByRole("heading", { level: 4 })).toHaveLength(5);
+    const trajSection = container.querySelector(
+      "section#trajetoria",
+    ) as HTMLElement;
+    expect(
+      within(trajSection).getAllByRole("heading", { level: 4 }),
+    ).toHaveLength(5);
     expect(within(trajSection).getByText(/Rocketseat/i)).toBeInTheDocument();
     expect(within(trajSection).getByText(/Alura/i)).toBeInTheDocument();
     expect(within(trajSection).getByText(/balta\.io/i)).toBeInTheDocument();
@@ -353,7 +414,9 @@ describe("HomePage", () => {
     const user = userEvent.setup();
     const { container } = renderHome();
 
-    const casesSection = container.querySelector("section#cases") as HTMLElement;
+    const casesSection = container.querySelector(
+      "section#cases",
+    ) as HTMLElement;
     await user.click(
       within(casesSection).getAllByRole("button", { name: /ver resumo/i })[0],
     );
@@ -378,7 +441,8 @@ describe("HomePage", () => {
     const targetCase = caseStudies[2];
     await user.click(
       screen.getByRole("option", {
-        name: (accessibleName) => accessibleName.includes(targetCase.shortTitle),
+        name: (accessibleName) =>
+          accessibleName.includes(targetCase.shortTitle),
       }),
     );
     expect(pushMock).not.toHaveBeenCalled();
@@ -411,7 +475,11 @@ describe("CaseDiagram", () => {
   it("renders descriptive accessible SVG schematics for compact and expanded variants", () => {
     const sample = caseStudies[0];
     const { rerender } = render(
-      <CaseDiagram title={sample.title} nodes={sample.diagramNodes} variant="compact" />,
+      <CaseDiagram
+        title={sample.title}
+        nodes={sample.diagramNodes}
+        variant="compact"
+      />,
     );
 
     const compactSvg = screen.getByRole("img");
@@ -423,24 +491,46 @@ describe("CaseDiagram", () => {
     expect(compactSvg.getAttribute("viewBox")).toMatch(/^0 0 \d+ \d+$/);
 
     rerender(
-      <CaseDiagram title={sample.title} nodes={sample.diagramNodes} variant="expanded" />,
+      <CaseDiagram
+        title={sample.title}
+        nodes={sample.diagramNodes}
+        variant="expanded"
+      />,
     );
     const expandedSvg = screen.getByRole("img");
     expect(expandedSvg).toHaveTextContent(sample.diagramNodes[0].detail);
     expect(expandedSvg.getAttribute("class")).toContain("min-w-[38.75rem]");
     expect(expandedSvg.parentElement).toHaveAttribute("tabindex", "0");
     expect(expandedSvg.parentElement?.className).toContain("overflow-x-auto");
-    expect(expandedSvg.parentElement?.className).toContain("overscroll-x-contain");
-    expect(expandedSvg.querySelectorAll('rect[stroke="var(--rule)"]')).toHaveLength(0);
+    expect(expandedSvg.parentElement?.className).toContain(
+      "overscroll-x-contain",
+    );
+    expect(
+      expandedSvg.querySelectorAll('rect[stroke="var(--rule)"]'),
+    ).toHaveLength(0);
     expect(
       expandedSvg.querySelectorAll('rect[stroke="var(--border)"]').length,
     ).toBeGreaterThanOrEqual(sample.diagramNodes.length + 1);
-    expect(expandedSvg.querySelectorAll('[fill="var(--card)"]')).not.toHaveLength(0);
-    expect(expandedSvg.querySelectorAll('[fill="var(--background)"]')).not.toHaveLength(0);
-    expect(expandedSvg.querySelectorAll('[fill="var(--foreground)"]')).not.toHaveLength(0);
-    expect(expandedSvg.querySelectorAll('[fill="var(--muted-foreground)"]')).not.toHaveLength(0);
-    expect(expandedSvg.querySelectorAll('[stroke="var(--signal)"]')).not.toHaveLength(0);
-    expect(expandedSvg.querySelectorAll('[fill="var(--surface)"], [fill="var(--bg)"], [fill="var(--ink)"], [fill="var(--muted)"], [stroke="var(--accent)"]')).toHaveLength(0);
+    expect(
+      expandedSvg.querySelectorAll('[fill="var(--card)"]'),
+    ).not.toHaveLength(0);
+    expect(
+      expandedSvg.querySelectorAll('[fill="var(--background)"]'),
+    ).not.toHaveLength(0);
+    expect(
+      expandedSvg.querySelectorAll('[fill="var(--foreground)"]'),
+    ).not.toHaveLength(0);
+    expect(
+      expandedSvg.querySelectorAll('[fill="var(--muted-foreground)"]'),
+    ).not.toHaveLength(0);
+    expect(
+      expandedSvg.querySelectorAll('[stroke="var(--signal)"]'),
+    ).not.toHaveLength(0);
+    expect(
+      expandedSvg.querySelectorAll(
+        '[fill="var(--surface)"], [fill="var(--bg)"], [fill="var(--ink)"], [fill="var(--muted)"], [stroke="var(--accent)"]',
+      ),
+    ).toHaveLength(0);
   });
 
   it("chunks unspaced long tokens without overflowing max line width", () => {

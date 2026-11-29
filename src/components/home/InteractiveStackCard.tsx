@@ -177,7 +177,10 @@ export function InteractiveStackCard({
                                 target="_blank"
                                 rel="noopener noreferrer"
                               >
-                                <span translate="no" className="font-mono text-xs">
+                                <span
+                                  translate="no"
+                                  className="font-mono text-xs"
+                                >
                                   {project.name}
                                 </span>
                                 <ExternalLink

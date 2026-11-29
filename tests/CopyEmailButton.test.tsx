@@ -1,4 +1,10 @@
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { toast } from "sonner";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -41,7 +47,9 @@ describe("CopyEmailButton", () => {
     });
     render(<CopyEmailButton email="contato@ffilho.dev" />);
     await user.click(screen.getByRole("button", { name: /copiar e-mail/i }));
-    expect(screen.getByRole("status")).toHaveTextContent(/não foi possível copiar/i);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      /não foi possível copiar/i,
+    );
     expect(toastErrorSpy).toHaveBeenCalled();
   });
 
@@ -53,7 +61,9 @@ describe("CopyEmailButton", () => {
     });
     render(<CopyEmailButton email="contato@ffilho.dev" />);
     await user.click(screen.getByRole("button", { name: /copiar e-mail/i }));
-    expect(screen.getByRole("status")).toHaveTextContent(/não foi possível copiar/i);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      /não foi possível copiar/i,
+    );
   });
 
   it("re-announces with non-breaking space on rapid repeat click and resets 3500ms timer", async () => {
@@ -113,7 +123,9 @@ describe("CopyEmailButton", () => {
       configurable: true,
     });
     const setTimeoutSpy = vi.spyOn(window, "setTimeout");
-    const consoleErrorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const consoleErrorSpy = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
 
     const { unmount } = render(<CopyEmailButton email="contato@ffilho.dev" />);
     const setTimeoutCallsBeforeClick = setTimeoutSpy.mock.calls.length;

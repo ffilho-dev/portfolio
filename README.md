@@ -46,4 +46,3 @@ npm run build      # Build estático de produção (Next.js)
 ## Licença
 
 Distribuído sob a licença MIT. Veja o arquivo [LICENSE](./LICENSE) para mais detalhes.
-

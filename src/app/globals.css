@@ -11,8 +11,10 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans:
+    var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono:
+    var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -156,26 +158,59 @@
     --background: light-dark(var(--background-light), var(--background-dark));
     --foreground: light-dark(var(--foreground-light), var(--foreground-dark));
     --card: light-dark(var(--card-light), var(--card-dark));
-    --card-foreground: light-dark(var(--card-foreground-light), var(--card-foreground-dark));
+    --card-foreground: light-dark(
+      var(--card-foreground-light),
+      var(--card-foreground-dark)
+    );
     --popover: light-dark(var(--popover-light), var(--popover-dark));
-    --popover-foreground: light-dark(var(--popover-foreground-light), var(--popover-foreground-dark));
+    --popover-foreground: light-dark(
+      var(--popover-foreground-light),
+      var(--popover-foreground-dark)
+    );
     --primary: light-dark(var(--primary-light), var(--primary-dark));
-    --primary-foreground: light-dark(var(--primary-foreground-light), var(--primary-foreground-dark));
+    --primary-foreground: light-dark(
+      var(--primary-foreground-light),
+      var(--primary-foreground-dark)
+    );
     --secondary: light-dark(var(--secondary-light), var(--secondary-dark));
-    --secondary-foreground: light-dark(var(--secondary-foreground-light), var(--secondary-foreground-dark));
+    --secondary-foreground: light-dark(
+      var(--secondary-foreground-light),
+      var(--secondary-foreground-dark)
+    );
     --muted: light-dark(var(--muted-light), var(--muted-dark));
-    --muted-foreground: light-dark(var(--muted-foreground-light), var(--muted-foreground-dark));
+    --muted-foreground: light-dark(
+      var(--muted-foreground-light),
+      var(--muted-foreground-dark)
+    );
     --accent: light-dark(var(--accent-light), var(--accent-dark));
-    --accent-foreground: light-dark(var(--accent-foreground-light), var(--accent-foreground-dark));
-    --destructive: light-dark(var(--destructive-light), var(--destructive-dark));
-    --destructive-foreground: light-dark(var(--destructive-foreground-light), var(--destructive-foreground-dark));
+    --accent-foreground: light-dark(
+      var(--accent-foreground-light),
+      var(--accent-foreground-dark)
+    );
+    --destructive: light-dark(
+      var(--destructive-light),
+      var(--destructive-dark)
+    );
+    --destructive-foreground: light-dark(
+      var(--destructive-foreground-light),
+      var(--destructive-foreground-dark)
+    );
     --border: light-dark(var(--border-light), var(--border-dark));
     --input: light-dark(var(--input-light), var(--input-dark));
     --ring: light-dark(var(--ring-light), var(--ring-dark));
     --signal: light-dark(var(--signal-light), var(--signal-dark));
-    --signal-foreground: light-dark(var(--signal-foreground-light), var(--signal-foreground-dark));
-    --signal-soft: light-dark(var(--signal-soft-light), var(--signal-soft-dark));
-    --signal-border: light-dark(var(--signal-border-light), var(--signal-border-dark));
+    --signal-foreground: light-dark(
+      var(--signal-foreground-light),
+      var(--signal-foreground-dark)
+    );
+    --signal-soft: light-dark(
+      var(--signal-soft-light),
+      var(--signal-soft-dark)
+    );
+    --signal-border: light-dark(
+      var(--signal-border-light),
+      var(--signal-border-dark)
+    );
   }
 
   accent-color: var(--signal);
@@ -374,20 +409,24 @@
   }
 
   @media (prefers-color-scheme: dark) {
-    :root:where(:not(:has(> head > meta[name="color-scheme"][content="light"]))) .theme-icon-to-dark {
+    :root:where(:not(:has(> head > meta[name="color-scheme"][content="light"])))
+      .theme-icon-to-dark {
       display: none;
     }
 
-    :root:where(:not(:has(> head > meta[name="color-scheme"][content="light"]))) .theme-icon-to-light {
+    :root:where(:not(:has(> head > meta[name="color-scheme"][content="light"])))
+      .theme-icon-to-light {
       display: block;
     }
   }
 
-  :root:where(:has(> head > meta[name="color-scheme"][content="dark"])) .theme-icon-to-dark {
+  :root:where(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .theme-icon-to-dark {
     display: none;
   }
 
-  :root:where(:has(> head > meta[name="color-scheme"][content="dark"])) .theme-icon-to-light {
+  :root:where(:has(> head > meta[name="color-scheme"][content="dark"]))
+    .theme-icon-to-light {
     display: block;
   }
 }

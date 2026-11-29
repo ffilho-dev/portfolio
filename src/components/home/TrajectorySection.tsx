@@ -114,7 +114,9 @@ export function TrajectorySection({
               <p className="text-base font-semibold text-foreground">
                 {education.institution}
               </p>
-              <p className="text-sm text-muted-foreground">{education.degree}</p>
+              <p className="text-sm text-muted-foreground">
+                {education.degree}
+              </p>
               <p className="tabular-data font-mono text-xs text-muted-foreground">
                 {education.period}
               </p>
@@ -212,7 +214,10 @@ export function TrajectorySection({
 
                     return (
                       <li key={cert.title}>
-                        <span id={titleId} className="font-medium text-foreground">
+                        <span
+                          id={titleId}
+                          className="font-medium text-foreground"
+                        >
                           {cert.title}
                         </span>{" "}
                         — <span translate="no">{cert.issuer}</span> (

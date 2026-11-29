@@ -83,7 +83,7 @@ export function SiteHeader() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-9 items-center whitespace-nowrap text-sm font-medium text-muted-foreground transition-[color] duration-150 hover:text-foreground [@media(pointer:coarse)]:min-h-11"
+                    className="inline-flex min-h-9 items-center text-sm font-medium whitespace-nowrap text-muted-foreground transition-[color] duration-150 hover:text-foreground [@media(pointer:coarse)]:min-h-11"
                   >
                     {item.label}
                   </Link>
@@ -101,7 +101,11 @@ export function SiteHeader() {
               aria-keyshortcuts="Control+K Meta+K"
               className="cursor-pointer text-muted-foreground hover:text-foreground [@media(pointer:coarse)]:min-h-11"
             >
-              <Search aria-hidden="true" className="size-4" strokeWidth={1.75} />
+              <Search
+                aria-hidden="true"
+                className="size-4"
+                strokeWidth={1.75}
+              />
               <span>Buscar</span>
               <kbd
                 aria-hidden="true"

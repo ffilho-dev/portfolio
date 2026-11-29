@@ -24,7 +24,7 @@ export function AiTabsCard({ pillars, className }: AiTabsCardProps) {
   const defaultTab = pillars[0]?.id;
 
   return (
-    <section id="ia" className={cn("scroll-mt-20 min-w-0", className)}>
+    <section id="ia" className={cn("min-w-0 scroll-mt-20", className)}>
       <Card className="h-full">
         <CardHeader>
           <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-[1.375rem]">
@@ -60,7 +60,7 @@ export function AiTabsCard({ pillars, className }: AiTabsCardProps) {
                 value={pillar.id}
                 className="space-y-4 pt-1"
               >
-                <h3 className="text-base font-semibold leading-snug text-foreground">
+                <h3 className="text-base leading-snug font-semibold text-foreground">
                   {pillar.title}
                 </h3>
 

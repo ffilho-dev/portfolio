@@ -17,14 +17,18 @@ describe("portfolio data integrity", () => {
     expect(profile.contact.linkedinUrl).toBe(
       "https://www.linkedin.com/in/francisco-filho-41793411a/",
     );
-    expect(profile.contact.linkedinUrl).not.toContain("francisco-fernandes-41793411a");
+    expect(profile.contact.linkedinUrl).not.toContain(
+      "francisco-fernandes-41793411a",
+    );
     expect(profile.contact.githubUrl).toBe("https://github.com/ffilho-dev");
     expect(profile.metrics).toHaveLength(3);
     expect(profile.metrics).toContainEqual({
       value: "250+ entregas",
       label: "mapeadas no ciclo 2023–2026",
     });
-    const metricsBlob = profile.metrics.map((m) => `${m.value} ${m.label}`).join(" ");
+    const metricsBlob = profile.metrics
+      .map((m) => `${m.value} ${m.label}`)
+      .join(" ");
     expect(metricsBlob).not.toContain("120+");
     expect(metricsBlob).not.toContain("2024–2026");
     expect(profile.experiences).toHaveLength(5);
@@ -70,7 +74,9 @@ describe("portfolio data integrity", () => {
       }
       expect(item.stack.length).toBeGreaterThanOrEqual(3);
     }
-    const sustentacao = getCaseStudyBySlug("sustentacao-multi-institucional-regras-criticas");
+    const sustentacao = getCaseStudyBySlug(
+      "sustentacao-multi-institucional-regras-criticas",
+    );
     expect(sustentacao).toBeDefined();
     const sustentacaoBlob = JSON.stringify(sustentacao);
     expect(sustentacaoBlob).toContain("250");
@@ -109,12 +115,22 @@ describe("portfolio data integrity", () => {
         expect(artifact.trim().length).toBeGreaterThan(0);
       }
     }
-    const aiBlob = aiPillars.map((p) => `${p.title} ${p.description}`).join(" ");
+    const aiBlob = aiPillars
+      .map((p) => `${p.title} ${p.description}`)
+      .join(" ");
     expect(aiBlob).toMatch(/AGENTS\.md/);
     expect(aiBlob).toMatch(/Skills/i);
     expect(aiBlob).toMatch(/MCP/i);
 
-    const dataBlob = JSON.stringify({ profile, caseStudies, publicProjects, skillGroups, aiPillars });
-    expect(dataBlob).not.toMatch(/FullStack|fullstack|não-determinismo|anti-acúmulo|multi-stack/);
+    const dataBlob = JSON.stringify({
+      profile,
+      caseStudies,
+      publicProjects,
+      skillGroups,
+      aiPillars,
+    });
+    expect(dataBlob).not.toMatch(
+      /FullStack|fullstack|não-determinismo|anti-acúmulo|multi-stack/,
+    );
   });
 });

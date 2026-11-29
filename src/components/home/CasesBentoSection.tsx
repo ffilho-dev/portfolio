@@ -127,7 +127,7 @@ export function CasesBentoSection({ studies }: CasesBentoSectionProps) {
 
                   <h3
                     id={titleId}
-                    className="text-base font-semibold leading-snug text-foreground"
+                    className="text-base leading-snug font-semibold text-foreground"
                   >
                     {item.title}
                   </h3>

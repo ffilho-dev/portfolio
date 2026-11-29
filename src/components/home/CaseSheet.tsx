@@ -117,7 +117,10 @@ export function CaseSheet({
               >
                 {study.stack.map((tech) => (
                   <li key={tech} translate="no">
-                    <Badge variant="secondary" className="text-[11px] font-normal">
+                    <Badge
+                      variant="secondary"
+                      className="text-[11px] font-normal"
+                    >
                       {tech}
                     </Badge>
                   </li>
@@ -153,7 +156,7 @@ export function CaseSheet({
                           className={cn(
                             "flex min-h-10 w-full cursor-pointer items-center gap-3 rounded-lg border px-3 py-2 text-start text-sm transition-[color,background-color,border-color] duration-150 [@media(pointer:coarse)]:min-h-11",
                             isSelected
-                              ? "border-signal border-s-4 bg-signal-soft font-medium text-foreground"
+                              ? "border-s-4 border-signal bg-signal-soft font-medium text-foreground"
                               : "border-border bg-card text-muted-foreground hover:bg-muted/50 hover:text-foreground",
                           )}
                         >
@@ -179,8 +182,11 @@ export function CaseSheet({
                 {activeNode ? (
                   <div className="rounded-lg border border-signal-border bg-signal-soft/70 p-3.5">
                     <p className="font-mono text-xs font-semibold text-signal">
-                      Etapa <span className="tabular-data">{activeStepIndex + 1}</span>:{" "}
-                      {activeNode.label}
+                      Etapa{" "}
+                      <span className="tabular-data">
+                        {activeStepIndex + 1}
+                      </span>
+                      : {activeNode.label}
                     </p>
                     <p className="prose-measure mt-1 text-sm leading-relaxed text-foreground">
                       {activeNode.detail}

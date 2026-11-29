@@ -1,4 +1,10 @@
-import { PDFDocument, type PDFFont, type PDFPage, rgb, StandardFonts } from "pdf-lib";
+import {
+  PDFDocument,
+  type PDFFont,
+  type PDFPage,
+  rgb,
+  StandardFonts,
+} from "pdf-lib";
 import { caseStudies } from "@/data/cases";
 import { profile } from "@/data/profile";
 import { publicProjects } from "@/data/projects";
@@ -354,7 +360,10 @@ function buildResumeDocumentModel(): ResumeDocumentModel {
             {
               text: sanitizePdfText(
                 `Outras certificações: ${profile.otherCertifications
-                  .map((cert) => `${cert.title} (${cert.issuer}, ${cert.issuedAt})`)
+                  .map(
+                    (cert) =>
+                      `${cert.title} (${cert.issuer}, ${cert.issuedAt})`,
+                  )
                   .join("; ")}.`,
               ),
               size: 8.3,
@@ -407,7 +416,10 @@ function splitOversizedToken(
 
   for (const ch of token) {
     const candidate = current + ch;
-    if (current.length > 0 && font.widthOfTextAtSize(candidate, fontSize) > maxWidth) {
+    if (
+      current.length > 0 &&
+      font.widthOfTextAtSize(candidate, fontSize) > maxWidth
+    ) {
       chunks.push(current);
       current = ch;
     } else {
@@ -519,7 +531,9 @@ export async function generateResumePdf(): Promise<Uint8Array> {
   const model = buildResumeDocumentModel();
   const pdfDoc = await PDFDocument.create();
 
-  pdfDoc.setTitle(sanitizePdfText(`${model.name} - Currículo (${model.title})`));
+  pdfDoc.setTitle(
+    sanitizePdfText(`${model.name} - Currículo (${model.title})`),
+  );
   pdfDoc.setAuthor(model.name);
   pdfDoc.setSubject(sanitizePdfText(`${model.title} - Currículo profissional`));
   pdfDoc.setKeywords([
@@ -542,7 +556,10 @@ export async function generateResumePdf(): Promise<Uint8Array> {
   let cursorY = A4_HEIGHT - MARGIN_TOP;
 
   const ensureSpace = (neededHeight: number) => {
-    if (cursorY < A4_HEIGHT - MARGIN_TOP && cursorY - neededHeight < MARGIN_BOTTOM) {
+    if (
+      cursorY < A4_HEIGHT - MARGIN_TOP &&
+      cursorY - neededHeight < MARGIN_BOTTOM
+    ) {
       page = pdfDoc.addPage([A4_WIDTH, A4_HEIGHT]);
       cursorY = A4_HEIGHT - MARGIN_TOP;
     }

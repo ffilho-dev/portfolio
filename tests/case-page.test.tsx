@@ -41,17 +41,25 @@ describe("CaseStudyPage", () => {
       });
       render(ui);
       const study = caseStudies.find((item) => item.slug === slug)!;
-      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(study.title);
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+        study.title,
+      );
       const expandedSvg = screen.getByRole("img");
       expect(expandedSvg.getAttribute("viewBox")).toMatch(/^0 0 720 \d+$/);
-      expect(screen.getByRole("heading", { name: /^problema$/i })).toBeInTheDocument();
       expect(
-        screen.getByRole("heading", { name: /restrições e contexto operacional/i }),
+        screen.getByRole("heading", { name: /^problema$/i }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", {
+          name: /restrições e contexto operacional/i,
+        }),
       ).toBeInTheDocument();
       expect(
         screen.getByRole("heading", { name: /solução e decisões técnicas/i }),
       ).toBeInTheDocument();
-      expect(screen.getByRole("heading", { name: /^resultado$/i })).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", { name: /^resultado$/i }),
+      ).toBeInTheDocument();
       cleanup();
     }
   });
@@ -62,24 +70,29 @@ describe("CaseStudyPage", () => {
     });
     render(ui);
 
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/socioeconômica/i);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      /socioeconômica/i,
+    );
     const expandedSvg = screen.getByRole("img");
     expect(expandedSvg).toBeInTheDocument();
     expect(expandedSvg.getAttribute("viewBox")).toMatch(/^0 0 720 \d+$/);
-    expect(screen.getByRole("heading", { name: /^problema$/i })).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /restrições e contexto operacional/i }),
+      screen.getByRole("heading", { name: /^problema$/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        name: /restrições e contexto operacional/i,
+      }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: /solução e decisões técnicas/i }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /^resultado$/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /^resultado$/i }),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /voltar aos estudos de caso/i }),
-    ).toHaveAttribute(
-      "href",
-      "/#cases",
-    );
+    ).toHaveAttribute("href", "/#cases");
 
     expect(screen.getByText("Contexto")).toBeInTheDocument();
     expect(screen.getByText("Período")).toBeInTheDocument();
@@ -90,10 +103,9 @@ describe("CaseStudyPage", () => {
     expect(
       screen.getByRole("link", { name: new RegExp(nextCase.title, "i") }),
     ).toHaveAttribute("href", `/cases/${nextCase.slug}`);
-    expect(screen.getByRole("link", { name: /ver currículo/i })).toHaveAttribute(
-      "href",
-      "/curriculo",
-    );
+    expect(
+      screen.getByRole("link", { name: /ver currículo/i }),
+    ).toHaveAttribute("href", "/curriculo");
   });
 
   it("wraps next-case link around from the last case to the first case", async () => {
@@ -125,7 +137,11 @@ describe("CaseStudyPage", () => {
     expect(meta.openGraph?.locale).toBe("pt_BR");
     expect(meta.openGraph?.siteName).toContain("ffilho.dev");
     expect(meta.openGraph?.images).toEqual([
-      expect.objectContaining({ url: "/opengraph-image", width: 1200, height: 630 }),
+      expect.objectContaining({
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+      }),
     ]);
     expect(meta.twitter).toEqual(
       expect.objectContaining({
@@ -144,7 +160,9 @@ describe("CaseStudyPage", () => {
     const urls = entries.map((entry) => entry.url);
     expect(urls.some((url) => url.endsWith("/curriculo"))).toBe(true);
     for (const item of caseStudies) {
-      expect(urls.some((url) => url.endsWith(`/cases/${item.slug}`))).toBe(true);
+      expect(urls.some((url) => url.endsWith(`/cases/${item.slug}`))).toBe(
+        true,
+      );
     }
 
     const robotsConfig = robots();

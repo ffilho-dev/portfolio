@@ -9,7 +9,14 @@ export const publicProjects: readonly PublicProject[] = [
     repoUrl: "https://github.com/ffilho-dev/clone-tabnews",
     description:
       "Clone funcional do TabNews (projeto prático do curso.dev) construído do zero em arquitetura Full Stack com Next.js, PostgreSQL, Docker Compose, migrations versionadas (node-pg-migrate), testes de integração com Jest, ESLint, Prettier, Husky, Conventional Commits e deploy contínuo na Vercel.",
-    stack: ["Next.js", "PostgreSQL", "Docker Compose", "Migrations", "Jest", "Vercel"],
+    stack: [
+      "Next.js",
+      "PostgreSQL",
+      "Docker Compose",
+      "Migrations",
+      "Jest",
+      "Vercel",
+    ],
   },
   {
     name: "ProjetoEsigGroup",
@@ -19,7 +26,14 @@ export const publicProjects: readonly PublicProject[] = [
     repoUrl: "https://github.com/FrankBROFC/ProjetoEsigGroup",
     description:
       "Desafio técnico público desenvolvido para o processo seletivo da Quark Tecnologia: aplicação Full Stack de gerenciamento de tarefas com Java 11, Spring Boot, Hibernate/JPA, PostgreSQL, documentação Swagger 3 e frontend Angular com lazy loading e resolvers.",
-    stack: ["Java 11", "Spring Boot", "Hibernate/JPA", "PostgreSQL", "Swagger 3", "Angular"],
+    stack: [
+      "Java 11",
+      "Spring Boot",
+      "Hibernate/JPA",
+      "PostgreSQL",
+      "Swagger 3",
+      "Angular",
+    ],
   },
   {
     name: "BotRegistroImoveisBrasil",

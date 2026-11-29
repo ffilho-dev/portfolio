@@ -149,7 +149,9 @@ export function CaseDiagram({ title, nodes, variant }: CaseDiagramProps) {
       aria-label={ariaLabel}
       viewBox={`0 0 ${width} ${totalHeight}`}
       className={
-        isExpanded ? "block h-auto w-full min-w-[38.75rem]" : "block h-auto w-full"
+        isExpanded
+          ? "block h-auto w-full min-w-[38.75rem]"
+          : "block h-auto w-full"
       }
     >
       <rect
@@ -278,7 +280,12 @@ export function CaseDiagram({ title, nodes, variant }: CaseDiagramProps) {
                   strokeWidth="1.2"
                   strokeDasharray="3 3"
                 />
-                <circle cx={detailX} cy={item.centerY} r="2.5" fill="var(--signal)" />
+                <circle
+                  cx={detailX}
+                  cy={item.centerY}
+                  r="2.5"
+                  fill="var(--signal)"
+                />
 
                 <rect
                   x={detailX}

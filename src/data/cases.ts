@@ -5,14 +5,17 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: "motor-socioeconomico-auxilios",
     domain: "Assistência estudantil",
     shortTitle: "Motor socioeconômico e folha de auxílios",
-    title: "Motor de seleção socioeconômica, pontuação auditável e folha de auxílios",
+    title:
+      "Motor de seleção socioeconômica, pontuação auditável e folha de auxílios",
     summary:
       "Motor parametrizável por unidade para questionários, critérios eliminatórios, registro histórico imutável de pontuação, recursos e folha de pagamento.",
-    context: "Módulo de assistência estudantil em sistema corporativo de gestão universitária (ESIG Software).",
+    context:
+      "Módulo de assistência estudantil em sistema corporativo de gestão universitária (ESIG Software).",
     period: "2026",
     role: "Desenvolvedor Full Stack (Java EE, JSF e PostgreSQL)",
     stack: ["Java", "JSF", "PostgreSQL", "SQL", "JasperReports"],
-    diagramTitle: "Fluxo do motor de seleção socioeconômica e folha de auxílios",
+    diagramTitle:
+      "Fluxo do motor de seleção socioeconômica e folha de auxílios",
     diagramSummary:
       "Configuração por unidade (pesos e percentuais), adesão e questionário, motor de análise com eliminatórias e desempate, espelho imutável de pontuação, recursos e folha de pagamento.",
     diagramNodes: [
@@ -50,14 +53,21 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: "apis-rest-sistema-academico",
     domain: "Integrações e APIs",
     shortTitle: "APIs REST de matrícula e frequência",
-    title: "APIs REST para matrícula, frequência e integração em sistema acadêmico",
+    title:
+      "APIs REST para matrícula, frequência e integração em sistema acadêmico",
     summary:
       "Evolução de contratos REST/JSON para matrícula, turmas, frequência e notícias, com tratamento de nulos e bloqueio de registros sem vínculo.",
     context:
       "Camada de APIs REST em sistema corporativo de gestão universitária (ESIG Software).",
     period: "2026",
     role: "Desenvolvedor Full Stack (Java, APIs REST e PostgreSQL)",
-    stack: ["Java", "APIs REST/JSON", "Hibernate/JPA", "PostgreSQL", "GitLab CI"],
+    stack: [
+      "Java",
+      "APIs REST/JSON",
+      "Hibernate/JPA",
+      "PostgreSQL",
+      "GitLab CI",
+    ],
     diagramTitle: "Arquitetura da camada de APIs REST do sistema acadêmico",
     diagramSummary:
       "Cliente ou app integrado, endpoints REST/JSON, validação de contrato e regras acadêmicas, camada Hibernate/PostgreSQL e resposta consistente sem registros inválidos.",
@@ -68,7 +78,8 @@ export const caseStudies: readonly CaseStudy[] = [
       },
       {
         label: "Endpoints REST/JSON",
-        detail: "Rotas de matrícula, turmas abertas, frequência e publicação de notícias",
+        detail:
+          "Rotas de matrícula, turmas abertas, frequência e publicação de notícias",
       },
       {
         label: "Validação e regras",
@@ -96,29 +107,41 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: "verificacao-digital-diplomas-documentos",
     domain: "Documentos oficiais",
     shortTitle: "Verificação digital de diplomas (QR Code)",
-    title: "Verificação digital de diplomas via QR Code e geração de documentos oficiais",
+    title:
+      "Verificação digital de diplomas via QR Code e geração de documentos oficiais",
     summary:
       "Autenticidade digital via código verificador e QR Code, diplomas de pós-graduação e residência em saúde, declarações docentes e dossiês em PDF.",
     context:
       "Módulos de diplomas, históricos, declarações docentes e documentação administrativa em sistemas corporativos de gestão universitária (ESIG Software).",
     period: "2023–2026",
     role: "Desenvolvedor Full Stack (Java, JasperReports e PostgreSQL)",
-    stack: ["Java", "JasperReports", "PDF/HTML", "QR Code", "JSF/JSP", "PostgreSQL"],
-    diagramTitle: "Fluxo de emissão e autenticação digital de diplomas e documentos",
+    stack: [
+      "Java",
+      "JasperReports",
+      "PDF/HTML",
+      "QR Code",
+      "JSF/JSP",
+      "PostgreSQL",
+    ],
+    diagramTitle:
+      "Fluxo de emissão e autenticação digital de diplomas e documentos",
     diagramSummary:
       "Registro e reconhecimento (graduação, pós-graduação e residência em saúde), motor JasperReports/PDF, declarações e dossiês, código verificador com QR Code e consulta pública autônoma.",
     diagramNodes: [
       {
         label: "Registro e reconhecimento",
-        detail: "Graduação, pós-graduação lato/stricto sensu e residência em saúde",
+        detail:
+          "Graduação, pós-graduação lato/stricto sensu e residência em saúde",
       },
       {
         label: "Motor JasperReports/PDF",
-        detail: "Diplomas com portaria/decreto e observações legais condicionais",
+        detail:
+          "Diplomas com portaria/decreto e observações legais condicionais",
       },
       {
         label: "Declarações e dossiês",
-        detail: "Orientações docentes, prévia HTML de históricos e dossiês em PDF",
+        detail:
+          "Orientações docentes, prévia HTML de históricos e dossiês em PDF",
       },
       {
         label: "Código verificador e QR Code",
@@ -149,22 +172,34 @@ export const caseStudies: readonly CaseStudy[] = [
       "Módulo de biblioteca e rotinas agendadas de administração em sistema corporativo de gestão universitária (ESIG Software).",
     period: "2023–2024",
     role: "Desenvolvedor Full Stack (Java EE, SQL e PostgreSQL)",
-    stack: ["Java", "JSF", "PostgreSQL", "SQL", "Hibernate/JPA", "MARC21", "JasperReports"],
-    diagramTitle: "Fluxo de saneamento MARC21, catalogação e serviços de biblioteca",
+    stack: [
+      "Java",
+      "JSF",
+      "PostgreSQL",
+      "SQL",
+      "Hibernate/JPA",
+      "MARC21",
+      "JasperReports",
+    ],
+    diagramTitle:
+      "Fluxo de saneamento MARC21, catalogação e serviços de biblioteca",
     diagramSummary:
       "Acervo migrado MARC21, saneamento SQL em lote (subcampos, campos locais e CDU/CNPq), cache MARC e rotina agendada de reservas, regras de catalogação/multas e emissão de ficha catalográfica e etiquetas.",
     diagramNodes: [
       {
         label: "Acervo migrado (MARC21)",
-        detail: "Registros bibliográficos com campos de catalogação, publicação e autoria",
+        detail:
+          "Registros bibliográficos com campos de catalogação, publicação e autoria",
       },
       {
         label: "Saneamento SQL em lote",
-        detail: "Normalização de subcampos, limpeza de campos locais e CDU/CNPq",
+        detail:
+          "Normalização de subcampos, limpeza de campos locais e CDU/CNPq",
       },
       {
         label: "Cache MARC e rotinas",
-        detail: "Sequence JDBC/Hibernate e rotina agendada de reservas vencidas",
+        detail:
+          "Sequence JDBC/Hibernate e rotina agendada de reservas vencidas",
       },
       {
         label: "Catalogação e multas",
@@ -195,7 +230,14 @@ export const caseStudies: readonly CaseStudy[] = [
       "Módulos de pesquisa, extensão, creditação curricular e homologação de bolsistas em sistema corporativo de gestão universitária (ESIG Software).",
     period: "2023–2024",
     role: "Desenvolvedor Full Stack (Java EE, Hibernate e PostgreSQL)",
-    stack: ["Java", "JSF/JSP", "Hibernate/JPA", "PostgreSQL", "SQL", "JasperReports"],
+    stack: [
+      "Java",
+      "JSF/JSP",
+      "Hibernate/JPA",
+      "PostgreSQL",
+      "SQL",
+      "JasperReports",
+    ],
     diagramTitle: "Fluxo integrado de projetos de pesquisa, extensão e bolsas",
     diagramSummary:
       "Submissão de projetos externos e ações de extensão, autorização pela pró-reitoria e avaliação/prorrogação, notificações e pareceres, controle de bolsas com homologação integrada e curricularização/certificados.",
@@ -241,8 +283,18 @@ export const caseStudies: readonly CaseStudy[] = [
       "Atuação transversal em 4 sistemas corporativos de gestão universitária — gestão acadêmica, protocolo administrativo, recursos humanos e rotinas agendadas (ESIG Software).",
     period: "2023–2026",
     role: "Desenvolvedor Full Stack (Java EE, SQL e PostgreSQL)",
-    stack: ["Java", "PostgreSQL", "SQL", "Hibernate/JPA", "JSF/JSP", "Apache Ant", "Git/GitLab", "JBoss/Tomcat"],
-    diagramTitle: "Ciclo de evolução, auditoria SQL e sustentação multi-institucional",
+    stack: [
+      "Java",
+      "PostgreSQL",
+      "SQL",
+      "Hibernate/JPA",
+      "JSF/JSP",
+      "Apache Ant",
+      "Git/GitLab",
+      "JBoss/Tomcat",
+    ],
+    diagramTitle:
+      "Ciclo de evolução, auditoria SQL e sustentação multi-institucional",
     diagramSummary:
       "Demanda institucional ou auditoria, análise de regras e SQL no PostgreSQL, implementação isolada em branch, homologação/aceite e entrega em produção abrangendo 4 sistemas e 12 instituições.",
     diagramNodes: [
