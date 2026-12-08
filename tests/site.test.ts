@@ -12,7 +12,7 @@ import {
 describe("site metadata and url helpers", () => {
   it("uses NEXT_PUBLIC_SITE_URL and strips trailing slash", () => {
     expect(getSiteUrl({ NEXT_PUBLIC_SITE_URL: "https://ffilho.dev/" })).toBe(
-      "https://ffilho.dev/", // falha proposital para validar o CI
+      "https://ffilho.dev",
     );
   });
 
