@@ -25,10 +25,13 @@ jobs:
           cache: npm
 
       - name: Instalar dependências
+        id: install
         run: npm ci
 
       - name: ESLint
         run: npm run lint
 
+      # Roda mesmo se o ESLint falhar, para reportar os dois resultados de uma vez.
       - name: Prettier
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run format:check
